@@ -7,8 +7,12 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "echo \"Dummy build script required for Autocode Compile\"",
     "ts-compile": "npx tsc",
-    "compile": "sass src/scss:dist/css",
-    "dev": "npm run compile && npm run ts-compile && npx live-server"
+    "compile": "sass src/scss:src/dist/css",
+    "lint": "eslint src/ts/**/*.ts && stylelint src/scss/**/*.scss",
+    "watch:ts": "npx tsc --watch",
+    "watch:sass": "sass --watch src/scss:src/dist/css",
+    "serve": "npx live-server src",
+    "dev": "npm run compile && npm run ts-compile && concurrently \"npm run watch:ts\" \"npm run watch:sass\" \"npm run serve\""
   },
   "repository": {
     "type": "git",
@@ -19,7 +23,14 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "concurrently": "^9.2.1",
     "sass": "^1.99.0",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.2",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard-scss": "^13.0.0",
+    "live-server": "^1.2.2"
   }
 }

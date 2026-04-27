@@ -1,0 +1,136 @@
+@use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as *;
+@use 'base/reset';
+@use 'base/fonts';
+@use 'components/buttons';
+@use 'components/forms';
+@use 'components/product-card';
+@use 'layouts/header';
+@use 'layouts/footer';
+@use 'pages/home';
+@use 'pages/catalog';
+@use 'pages/cart';
+@use 'pages/about';
+@use 'pages/product-details';
+
+.page-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('../assets/images/hero-bg.jpg') center/cover;
+    color: white;
+    text-align: center;
+    padding: $spacing-xl $spacing-md;
+
+    h1 {
+        margin-bottom: $spacing-sm;
+    }
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    @include flex-center;
+
+    &[aria-hidden="true"] {
+        display: none;
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    &__content {
+        position: relative;
+        background: white;
+        border-radius: 8px;
+        padding: $spacing-xl;
+        width: 100%;
+        max-width: 420px;
+        z-index: 1;
+
+        h2 {
+            margin-bottom: $spacing-lg;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: $spacing-md;
+        right: $spacing-md;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+}
+
+.slider {
+    position: relative;
+    overflow: hidden;
+    max-height: 500px;
+
+    &__track {
+        display: flex;
+        transition: transform 0.5s ease;
+    }
+
+    &__slide {
+        min-width: 100%;
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+    }
+
+    &__text {
+        position: absolute;
+        inset: 0;
+        @include flex-center;
+        background: rgba(0, 0, 0, 0.3);
+        color: white;
+        text-align: center;
+
+        h1 {
+            font-size: 3rem;
+        }
+    }
+
+    &__btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.4);
+        color: white;
+        border: none;
+        font-size: 2rem;
+        padding: $spacing-sm $spacing-md;
+        cursor: pointer;
+
+        &--prev {
+            left: $spacing-md;
+        }
+
+        &--next {
+            right: $spacing-md;
+        }
+    }
+}
+
+.popup {
+    position: fixed;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    background: white;
+    border: 1px solid $color-border;
+    box-shadow: $shadow-card;
+    padding: $spacing-md;
+    border-radius: 8px;
+    z-index: 9000;
+    @include flex-between;
+    gap: $spacing-md;
+}

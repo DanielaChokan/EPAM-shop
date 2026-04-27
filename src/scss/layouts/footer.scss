@@ -1,0 +1,179 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.footer {
+    &__benefits {
+        background: #3a3d3f;
+        color: $color-white;
+        padding: $spacing-lg 0;
+    }
+
+    &__benefits-label {
+        color: $color-white;
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: block;
+        margin-bottom: $spacing-md;
+    }
+
+    &__benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: $spacing-xl;
+        align-items: flex-start;
+
+        @include respond-to('tablet') {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @include respond-to('mobile') {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__main {
+        background: $color-white;
+        padding: $spacing-xl 0;
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 150px;
+        align-items: stretch;
+
+        @include respond-to('tablet') {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__left {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-xl;
+    }
+
+    &__columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: $spacing-lg;
+
+        @include respond-to('tablet') {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to('mobile') {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__col h4 {
+        margin-bottom: $spacing-md;
+        color: $color-dark;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    &__col li {
+        margin-bottom: $spacing-sm;
+    }
+
+    &__col a {
+        color: #666;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+    &__col a:hover {
+        color: $color-primary;
+    }
+
+    &__col--contact {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        > p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: $spacing-md;
+        }
+    }
+
+    &__contact-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-sm $spacing-md;
+        margin-top: $spacing-sm;
+    }
+
+    &__contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+
+        span {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.5;
+        }
+    }
+
+    &__contact-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+    }
+
+    &__shipping {
+        h4 {
+            color: $color-dark;
+            font-weight: 700;
+            margin-bottom: $spacing-sm;
+        }
+
+        p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+    }
+
+    &__copy {
+        text-align: center;
+        padding: $spacing-md;
+        font-size: 0.85rem;
+        color: #aaa;
+        border-top: 1px solid #eee;
+    }
+}
+
+.benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+
+    img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+}

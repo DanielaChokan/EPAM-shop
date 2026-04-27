@@ -1,0 +1,204 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: $color-white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03); 
+
+    &__top {
+        background: $color-white;
+        border-bottom: 1px solid #f0f0f0; 
+    }
+
+    &__top-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr; 
+        align-items: center;
+        padding: 24px $spacing-md; 
+    }
+
+    &__socials {
+        display: flex;
+        gap: 16px;
+
+        img {
+            width: 18px; 
+            height: 18px;
+            object-fit: contain;
+        }
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: $color-primary;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        img {
+            width: 40px;
+            height: 40px;
+            background-color: $color-primary;
+            border-radius: 6px;
+            padding: 2px;
+            object-fit: contain;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end; 
+        align-items: center;
+        gap: 24px;
+    }
+
+    &__account,
+    &__cart {
+        background: none;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        padding: 0;
+
+        img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+    }
+
+    &__nav {
+        background: $color-white;
+    }
+}
+
+.cart-counter {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: $color-primary;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px; 
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:empty,
+    &[data-count="0"] {
+        display: none;
+    }
+}
+
+.nav__list {
+    display: flex;
+    justify-content: center;
+    gap: 40px; 
+    padding: 20px 0; 
+
+    a {
+        display: block;
+        font-weight: 700; 
+        font-size: 15px;
+        color: #000;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &.active,
+        &:hover {
+            color: $color-primary;
+        }
+    }
+}
+
+.has-dropdown {
+    position: relative;
+
+    .dropdown {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: $color-white;
+        border: 1px solid $color-border;
+        min-width: 180px;
+        box-shadow: $shadow-card;
+        display: none;
+        z-index: 100;
+        border-radius: 4px;
+
+        li a {
+            padding: $spacing-sm $spacing-md;
+            display: block;
+            font-weight: 500;
+            text-align: center;
+            color: #333; 
+        }
+    }
+
+    &:hover .dropdown {
+        display: block;
+    }
+}
+
+.hamburger {
+    display: none;
+}
+
+@include respond-to('tablet') {
+    .header__top-inner {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .header__socials {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    .nav__list {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: $color-white;
+        padding: $spacing-md;
+        gap: $spacing-sm;
+        box-shadow: $shadow-card;
+
+        &.is-open {
+            display: flex;
+        }
+    }
+
+    .has-dropdown .dropdown {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid $color-primary;
+        margin-left: 10px;
+
+        li a {
+            text-align: left;
+        }
+    }
+}
