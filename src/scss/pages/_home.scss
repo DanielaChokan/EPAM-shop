@@ -1,0 +1,330 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.section-header {
+    text-align: center;
+    margin: $spacing-xl 0 $spacing-lg;
+
+    h2 {
+        font-size: 2rem;
+        color: $color-dark;
+        margin-bottom: 8px;
+        font-weight: 800;
+    }
+
+    p {
+        color: #666;
+        font-size: 1rem;
+    }
+}
+
+.hero {
+    background-color: #E7E8E9;
+    padding: $spacing-xl 0 140px;
+
+    &__inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: $spacing-xl;
+
+        @include respond-to('tablet') {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+    }
+
+    &__content {
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: $spacing-md;
+            color: $color-dark;
+            font-weight: 800;
+        }
+
+        p {
+            margin-bottom: $spacing-lg;
+            color: #555;
+            font-size: 1.1rem;
+            max-width: 90%;
+        }
+
+        @include respond-to('tablet') {
+            p {
+                margin: 0 auto $spacing-lg;
+            }
+        }
+    }
+
+    &__image img {
+        width: 100%;
+        transform: scale(1.1);
+    }
+}
+
+.promo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: -80px;
+    margin-bottom: $spacing-xl;
+    position: relative;
+    z-index: 2;
+
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr;
+    }
+
+    &__left,
+    &__right {
+        padding: $spacing-xl;
+        box-shadow: $shadow-card;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &__left {
+        background: $color-white;
+
+        h2 {
+            margin: $spacing-md 0;
+            font-size: 1.8rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: $spacing-md;
+        }
+
+        .promo__link {
+            color: $color-primary;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+    }
+
+    &__author {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+
+        img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        strong {
+            display: block;
+            color: $color-dark;
+        }
+
+        span {
+            font-size: 0.85rem;
+            color: #888;
+        }
+    }
+
+    &__right {
+        background: url('../../assets/images/discount.png') center/cover no-repeat;
+        position: relative;
+        color: $color-white;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+    }
+
+    &__right-content {
+        position: relative;
+        z-index: 1;
+        text-align: left;
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: $spacing-sm;
+            color: white;
+        }
+
+        p {
+            margin-bottom: $spacing-lg;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+.categories__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-md;
+
+    @include respond-to('tablet') {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('mobile') {
+        grid-template-columns: 1fr;
+    }
+}
+
+.category-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1/2;
+    cursor: pointer;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+        transition: 0.3s;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.08);
+    }
+
+    &:hover::after {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%);
+    }
+
+    &__content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: $spacing-lg;
+        color: white;
+        z-index: 1;
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 0.9rem;
+            opacity: 0.85; 
+            line-height: 1.5;
+        }
+    }
+}
+
+.offer-banner {
+    background: url('../../assets/images/offer-of-the-month.png') center/cover no-repeat;
+    margin: $spacing-xl auto;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.38);
+    }
+
+    &__inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: $spacing-xl 60px;
+        min-height: 280px;
+        color: white;
+
+        @include respond-to('tablet') {
+            grid-template-columns: 1fr;
+            padding: $spacing-xl;
+            text-align: center;
+        }
+    }
+
+    &__left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &__percent {
+        display: block;
+        font-size: 10rem;
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -4px;
+    }
+
+    &__sub {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: $spacing-sm;
+    }
+
+    &__right {
+        h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: $spacing-sm;
+        }
+
+        p {
+            margin-bottom: $spacing-md;
+            opacity: 0.85;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+    }
+}
+
+.testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr;
+    }
+}
+
+.testimonial-card {
+    background: $color-white;
+    padding: $spacing-lg;
+    box-shadow: $shadow-card;
+    text-align: center;
+
+    img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto $spacing-md;
+    }
+
+    p {
+        color: #666;
+        margin-bottom: $spacing-md;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    strong {
+        color: $color-primary;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+}
