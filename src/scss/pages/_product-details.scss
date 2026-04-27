@@ -1,0 +1,442 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: $spacing-xl;
+    padding: $spacing-xl 0;
+
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr;
+    }
+}
+
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+
+    #productMainImg {
+        width: 100%;
+        height: auto;
+        min-height: 380px;
+        max-height: 560px;
+        object-fit: contain;
+        background: white;
+        border-radius: 4px;
+        margin-bottom: $spacing-md;
+        display: block;
+    }
+}
+
+.product-thumbnails {
+    display: flex;
+    gap: $spacing-sm;
+
+    img {
+        flex: 1;
+        min-width: 0;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 4px;
+        cursor: pointer;
+        border: 2px solid transparent;
+
+        &:hover,
+        &.active {
+            border-color: $color-primary;
+        }
+    }
+}
+
+.product-info {
+    h1 {
+        font-size: 1.6rem;
+        line-height: 1.3;
+        margin-bottom: $spacing-sm;
+        color: $color-dark;
+    }
+
+    > p {
+        color: #333;
+        line-height: 1.7;
+        margin-bottom: $spacing-md;
+        font-size: 0.95rem;
+        text-decoration: none;
+    }
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: $spacing-sm;
+
+    &__stars {
+        color: #f5a623;
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+    }
+
+    &__count {
+        color: #888;
+        font-size: 0.85rem;
+    }
+}
+
+.product-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $color-dark;
+    margin-bottom: $spacing-md;
+}
+
+.product-options {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+    border-top: 1px solid $color-border;
+    padding-top: $spacing-md;
+
+    label {
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: $color-dark;
+    }
+
+    select {
+        width: 100%;
+        border: 1px solid $color-border;
+        padding: 10px 36px 10px 12px;
+        border-radius: 4px;
+        appearance: none;
+        background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+        cursor: pointer;
+        font-size: 0.9rem;
+        color: #555;
+
+        &:focus {
+            outline: none;
+            border-color: $color-primary;
+        }
+    }
+}
+
+.product-quantity {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-lg;
+
+    .qty__group {
+        display: flex;
+        align-items: center;
+        border: 1.5px solid $color-primary;
+        border-radius: 4px;
+        overflow: hidden;
+        height: 44px;
+
+        button {
+            width: 40px;
+            height: 100%;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: $color-dark;
+            flex-shrink: 0;
+
+            &:hover {
+                color: $color-primary;
+            }
+        }
+
+        input {
+            width: 48px;
+            height: 100%;
+            text-align: center;
+            border: none;
+            border-left: 1.5px solid $color-primary;
+            border-right: 1.5px solid $color-primary;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            appearance: textfield;
+            -moz-appearance: textfield;
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+            }
+        }
+    }
+
+    .btn {
+        flex: 1;
+        height: 44px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+}
+
+.product-payment {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: $spacing-md;
+
+    &__label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: $color-dark;
+    }
+
+    &__icon {
+        height: 20px;
+        width: auto;
+        object-fit: contain;
+    }
+}
+
+.product-tabs {
+    padding-bottom: $spacing-xl;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: $spacing-lg;
+
+    .tab {
+        background: none;
+        border: none;
+        padding: $spacing-md $spacing-xl;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: $color-dark;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+        transition: color 0.2s, border-color 0.2s;
+
+        &.active {
+            color: $color-dark;
+            border-bottom-color: $color-primary;
+        }
+
+        &:hover:not(.active) {
+            color: $color-primary;
+        }
+    }
+}
+
+.tab-content {
+    display: none;
+    line-height: 1.8;
+    color: #444;
+
+    p {
+        margin-bottom: $spacing-md;
+    }
+
+    &.active {
+        display: block;
+    }
+}
+
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xl;
+
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr;
+    }
+}
+
+.reviews-list {
+    &__title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: $color-dark;
+        margin-bottom: $spacing-lg;
+    }
+}
+
+.review-card {
+    display: flex;
+    gap: $spacing-md;
+
+    &__avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+    }
+
+    &__name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: $color-dark;
+    }
+
+    &__date {
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    &__stars {
+        color: #f5a623;
+        font-size: 0.9rem;
+    }
+
+    &__text {
+        font-size: 0.9rem;
+        color: #444;
+        line-height: 1.6;
+    }
+}
+
+.reviews-form-section {
+    .reviews-form__heading {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: $color-dark;
+        margin-bottom: $spacing-sm;
+    }
+
+    .reviews-form__note {
+        font-size: 0.8rem;
+        color: #888;
+        margin-bottom: $spacing-md;
+    }
+
+    .reviews-form__rate-row {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+    }
+
+    .reviews-form__rate-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: $color-dark;
+    }
+
+    .star-picker {
+        display: flex;
+        gap: 2px;
+
+        span {
+            font-size: 1.2rem;
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.15s;
+
+            &.active {
+                color: #f5a623;
+            }
+        }
+    }
+
+    #reviewForm {
+        textarea {
+            width: 100%;
+            border: 1px solid $color-primary;
+            padding: $spacing-sm $spacing-md;
+            min-height: 100px;
+            resize: vertical;
+            font-size: 0.9rem;
+            font-family: $font-base;
+            outline: none;
+            margin-bottom: $spacing-md;
+            display: block;
+
+            &::placeholder {
+                color: #aaa;
+            }
+        }
+
+        .review-form-row {
+            display: flex;
+            gap: $spacing-md;
+            margin-bottom: $spacing-md;
+
+            input {
+                flex: 1;
+                border: 1px solid $color-primary;
+                padding: 10px $spacing-md;
+                font-size: 0.9rem;
+                outline: none;
+                font-family: $font-base;
+
+                &::placeholder {
+                    color: #aaa;
+                }
+            }
+        }
+
+        .review-form-save {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: $spacing-md;
+            cursor: pointer;
+
+            input[type='checkbox'] {
+                margin-top: 2px;
+                flex-shrink: 0;
+                accent-color: $color-primary;
+            }
+        }
+
+        .btn {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+    }
+}
+
+.also-like {
+    padding-bottom: $spacing-xl;
+
+    &__title {
+        text-align: center;
+        margin-bottom: $spacing-xl;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+
+        &::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: $color-primary;
+            margin: 10px auto 0;
+        }
+    }
+}

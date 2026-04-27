@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Shop — Product</title>
+    <link rel="stylesheet" href="../dist/css/main.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__top">
+            <div class="container header__top-inner">
+                <div class="header__socials">
+                    <a href="#"><img src="../assets/icons/facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="../assets/icons/twitter.png" alt="Twitter"></a>
+                    <a href="#"><img src="../assets/icons/instagram.png" alt="Instagram"></a>
+                </div>
+                <a href="../index.html" class="header__logo">
+                    <img src="../assets/icons/logo.png" alt="Best Shop">
+                    <span>BEST SHOP</span>
+                </a>
+                <div class="header__actions">
+                    <button class="header__account" id="accountBtn" aria-label="Account">
+                        <img src="../assets/icons/user.png" alt="Account">
+                    </button>
+                    <a href="cart.html" class="header__cart" aria-label="Cart">
+                        <img src="../assets/icons/shopping-cart.png" alt="Cart">
+                        <span class="cart-counter" id="cartCounter">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <nav class="header__nav">
+            <div class="container">
+                <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+                <ul class="nav__list" id="navList">
+                    <li><a href="../index.html">Home</a></li>
+                    <li class="has-dropdown">
+                        <a href="catalog.html">Catalog ▾</a>
+                        <ul class="dropdown">
+                            <li><a href="catalog.html?category=suitcases">Suitcases</a></li>
+                            <li><a href="catalog.html?category=carry-ons">Carry-ons</a></li>
+                            <li><a href="catalog.html?category=luggage+sets">Luggage Sets</a></li>
+                            <li><a href="catalog.html?category=kids%27+luggage">Kids' Luggage</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container product-layout">
+            <div class="product-gallery">
+                <img id="productMainImg" src="../assets/images/image2.png" alt="Product">
+                <div class="product-thumbnails" id="productThumbs">
+                    <img src="../assets/images/image2.png" alt="Product" class="active">
+                    <img src="../assets/images/suitcase-detail1.png" alt="View 2">
+                    <img src="../assets/images/suitcase-detail2.png" alt="Open">
+                    <img src="../assets/images/suitcase-detail3.png" alt="View 4">
+                </div>
+            </div>
+            <div class="product-info">
+                <h1 id="productName">Global Explorer Max Comfort Suitcase Pro</h1>
+                <div class="product-rating" id="productRating">
+                    <span class="product-rating__stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                    <span class="product-rating__count">(1 Clients Review)</span>
+                </div>
+                <p class="product-price" id="productPrice">$250</p>
+                <p id="productDesc">The new Global Explorer Max Comfort Suitcase Pro is a bold reimagining of
+                    travel essentials, designed to elevate every journey. Made with at least 30% recycled materials, its
+                    lightweight yet impact-resistant shell combines eco-conscious innovation with rugged durability.</p>
+                <p>The ergonomic handle and GlideMotion spinner wheels ensure effortless mobility while making a
+                    statement in sleek design. Inside, the modular compartments and adjustable straps keep your
+                    belongings secure and neatly organized, no matter the destination.</p>
+                <div class="product-options">
+                    <label>Size
+                        <select id="productSize">
+                            <option value="">Choose option</option>
+                            <option value="s">S</option>
+                            <option value="m">M</option>
+                            <option value="l">L</option>
+                            <option value="xl">XL</option>
+                        </select>
+                    </label>
+                    <label>Color
+                        <select id="productColor">
+                            <option value="">Choose option</option>
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="black">Black</option>
+                            <option value="grey">Grey</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="pink">Pink</option>
+                            <option value="orange">Orange</option>
+                            <option value="brown">Brown</option>
+                        </select>
+                    </label>
+                    <label>Category
+                        <select id="productCategory">
+                            <option value="">Choose option</option>
+                            <option value="suitcases">Suitcases</option>
+                            <option value="carry-ons">Carry-ons</option>
+                            <option value="luggage sets">Luggage Sets</option>
+                            <option value="kids' luggage">Kids' Luggage</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="product-quantity">
+                    <div class="qty__group">
+                        <button id="qtyMinus">-</button>
+                        <input type="number" id="qtyInput" value="1" min="1">
+                        <button id="qtyPlus">+</button>
+                    </div>
+                    <button class="btn btn--primary" id="addToCartBtn">Add To Cart</button>
+                </div>
+                <div class="product-payment">
+                    <span class="product-payment__label">Payment:</span>
+                    <img class="product-payment__icon" src="../assets/icons/visa-pay.png" alt="Visa">
+                    <img class="product-payment__icon" src="../assets/icons/american-express.png" alt="American Express">
+                    <img class="product-payment__icon" src="../assets/icons/master-card.png" alt="Mastercard">
+                    <img class="product-payment__icon" src="../assets/icons/paypal.png" alt="PayPal">
+                </div>
+            </div>
+        </div>
+        <div class="container product-tabs">
+            <div class="tabs">
+                <button class="tab active" data-tab="details">Details</button>
+                <button class="tab" data-tab="reviews">Reviews</button>
+                <button class="tab" data-tab="shipping">Shipping Policy</button>
+            </div>
+            <div class="tab-content active" id="tab-details">
+                <p>Vestibulum commodo sapien non elit porttitor, vitae volutpat nibh mollis. Nulla porta risus id neque tempor, in efficitur justo imperdiet. Etiam a ex at ante tincidunt imperdiet. Nunc congue ex vel nisl viverra, sit amet aliquet lectus ullamcorper. Praesent luctus lacus non lorem elementum, eu tristique sapien suscipit. Sed bibendum, ipsum nec viverra malesuada, erat nisi sodales purus, eget hendrerit dui ligula eu enim. Ut non est nisi. Pellentesque tristique pretium dolor eu commodo. Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam.</p>
+                <p>Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam. Proin iaculis nibh vitae lectus mollis bibendum.</p>
+                <p>Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam.</p>
+            </div>
+            <div class="tab-content" id="tab-reviews">
+                <div class="reviews-layout">
+                    <div class="reviews-list">
+                        <h3 class="reviews-list__title">1 review for Global Explorer Max Comfort Suitcase Pro</h3>
+                        <div class="review-card">
+                            <img class="review-card__avatar" src="../assets/images/reviews.png" alt="Ella Harper">
+                            <div class="review-card__body">
+                                <div class="review-card__meta">
+                                    <strong class="review-card__name">Ella Harper</strong>
+                                    <span class="review-card__date">/ June 11, 2025</span>
+                                    <span class="review-card__stars">★★★☆☆</span>
+                                </div>
+                                <p class="review-card__text">Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse potenti curabitur ac placerat est, sit amet sodales risus.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reviews-form-section">
+                        <h3 class="reviews-form__heading">Add Review</h3>
+                        <p class="reviews-form__note">Your email address won't be shared with anybody. Required fields have the symbol *</p>
+                        <div class="reviews-form__rate-row">
+                            <span class="reviews-form__rate-label">RATE PRODUCT</span>
+                            <div class="star-picker" id="starPicker">
+                                <span data-value="1">☆</span>
+                                <span data-value="2">☆</span>
+                                <span data-value="3">☆</span>
+                                <span data-value="4">☆</span>
+                                <span data-value="5">☆</span>
+                            </div>
+                        </div>
+                        <form id="reviewForm">
+                            <textarea id="reviewText" placeholder="Your Review*" required></textarea>
+                            <div class="review-form-row">
+                                <input type="text" id="reviewName" placeholder="Your Name*" required>
+                                <input type="email" id="reviewEmail" placeholder="Your Email*">
+                            </div>
+                            <label class="review-form-save">
+                                <input type="checkbox" id="reviewSave">
+                                Save my name, email, and website in this browser for when I leave another comment.
+                            </label>
+                            <button type="submit" class="btn btn--primary">SUBMIT</button>
+                            <p class="form-status" id="reviewStatus"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="tab-shipping">
+                <p>Free shipping on orders over $500. Standard delivery: 5-7 business days.</p>
+            </div>
+        </div>
+        <section class="container also-like">
+            <h2 class="also-like__title">You May Also Like</h2>
+            <div class="products__grid" id="alsoLike"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__benefits">
+            <div class="container">
+                <div class="footer__benefits-label">Our Benefits</div>
+                <div class="footer__benefits-grid">
+                    <div class="benefit">
+                        <img src="../assets/icons/benefit1.png" alt="">
+                        <p>Velit nisl sodales eget donec quis, volutpat orci.</p>
+                    </div>
+                    <div class="benefit">
+                        <img src="../assets/icons/benefit2.png" alt="">
+                        <p>Dolor av varius. Morbi fermentum velit nisl.</p>
+                    </div>
+                    <div class="benefit">
+                        <img src="../assets/icons/benefit3.png" alt="">
+                        <p>Malesuada fames ac ante ipsum primis in faucibus.</p>
+                    </div>
+                    <div class="benefit">
+                        <img src="../assets/icons/benefit4.png" alt="">
+                        <p>Nisl sodales eget donec quis, volutpat orci.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer__main">
+            <div class="container footer__inner">
+                <div class="footer__left">
+                    <div class="footer__columns">
+                        <div class="footer__col">
+                            <h4>About Us</h4>
+                            <ul>
+                                <li><a href="#">Organisation</a></li>
+                                <li><a href="#">Partners</a></li>
+                                <li><a href="#">Clients</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__col">
+                            <h4>Interesting Links</h4>
+                            <ul>
+                                <li><a href="#">Photo Gallery</a></li>
+                                <li><a href="#">Our Team</a></li>
+                                <li><a href="#">Socials</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__col">
+                            <h4>Achievements</h4>
+                            <ul>
+                                <li><a href="#">Winning Awards</a></li>
+                                <li><a href="#">Press</a></li>
+                                <li><a href="#">Our Amazing Clients</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer__shipping">
+                        <h4>Shipping Information</h4>
+                        <p>Nulla eleifend pulvinar purus, molestie euismod odio imperdiet ac. Ut sit amet erat nec nibh
+                            rhoncus
+                            varius in non lorem. Donec interdum, lectus in convallis pulvinar, enim elit porta sapien,
+                            vel
+                            finibus erat felis sed neque. Etiam aliquet neque sagittis erat tincidunt aliquam.</p>
+                    </div>
+                </div>
+                <div class="footer__col footer__col--contact">
+                    <h4>Contact Us</h4>
+                    <p>Bendum dolor eu varius. Morbi fermentum velitsodales egetonec. volutpat orci. Sed ipsum felis,
+                        tristique egestas et, convallis ac velitn consequat nec luctus.</p>
+                    <div class="footer__contact-details">
+                        <div class="footer__contact-item">
+                            <div class="footer__contact-icon"><img src="../assets/icons/phone.png" alt="Phone"></div>
+                            <span>Phone: (+63) 236 6322</span>
+                        </div>
+                        <div class="footer__contact-item">
+                            <div class="footer__contact-icon"><img src="../assets/icons/mail.png" alt="Email"></div>
+                            <span>public@news.com</span>
+                        </div>
+                        <div class="footer__contact-item">
+                            <div class="footer__contact-icon"><img src="../assets/icons/clock.png" alt="Hours"></div>
+                            <span>Mon - Fri: 10am - 6pm<br>Sat - Sun: 10am - 6pm</span>
+                        </div>
+                        <div class="footer__contact-item">
+                            <div class="footer__contact-icon"><img src="../assets/icons/location.png" alt="Location">
+                            </div>
+                            <span>639 Jade Valley,<br>Washington Dc</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer__copy">
+            <p>© Copyright 2025</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../dist/js/main.js"></script>
+    <script type="module" src="../dist/js/product.js"></script>
+</body>
+
+</html>

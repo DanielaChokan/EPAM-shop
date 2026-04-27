@@ -1,3 +1,5 @@
+export {};
+
 interface Product {
     id: string;
     name: string;
@@ -28,7 +30,7 @@ function renderStars(rating: number): string {
 
 function renderCard(product: Product): string {
     return `
-        <div class="product-card">
+        <a class="product-card" href="product.html?id=${product.id}">
             <div class="product-card__img-wrapper">
                 ${product.salesStatus ? '<span class="product-card__badge">SALE</span>' : ''}
                 <img class="product-card__img" src="${product.imageUrl}" alt="${product.name}">
@@ -36,9 +38,9 @@ function renderCard(product: Product): string {
             <div class="product-card__body">
                 <p class="product-card__name">${product.name}</p>
                 <p class="product-card__price">$${product.price}</p>
-                <button class="btn btn--primary">Add To Cart</button>
+                <button class="btn btn--primary" onclick="event.preventDefault();event.stopPropagation()">Add To Cart</button>
             </div>
-        </div>`;
+        </a>`;
 }
 
 function renderGrid(): void {

@@ -1,0 +1,134 @@
+export {};
+
+interface Product {
+    id: string;
+    name: string;
+    price: number;
+    imageUrl: string;
+    category: string;
+    color: string;
+    size: string;
+    salesStatus: boolean;
+    rating: number;
+    popularity: number;
+    blocks: string[];
+}
+
+function renderStars(rating: number): string {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        stars += i <= Math.round(rating) ? '★' : '☆';
+    }
+    return stars;
+}
+
+function renderAlsoLikeCard(p: Product): string {
+    return `
+        <a class="product-card" href="product.html?id=${p.id}">
+            <div class="product-card__img-wrapper">
+                ${p.salesStatus ? '<span class="product-card__badge">SALE</span>' : ''}
+                <img class="product-card__img" src="${p.imageUrl}" alt="${p.name}">
+            </div>
+            <div class="product-card__body">
+                <p class="product-card__name">${p.name}</p>
+                <p class="product-card__price">$${p.price}</p>
+                <button class="btn btn--primary" onclick="event.preventDefault();event.stopPropagation()">Add To Cart</button>
+            </div>
+        </a>`;
+}
+
+async function init(): Promise<void> {
+    const id = new URLSearchParams(window.location.search).get('id');
+    const res = await fetch('../assets/data.json');
+    const json = await res.json() as { data: Product[] };
+    const all: Product[] = json.data;
+
+    if (id) {
+        const product = all.find(p => p.id === id);
+        if (product) {
+            (document.getElementById('productName') as HTMLElement).textContent = product.name;
+            (document.getElementById('productPrice') as HTMLElement).textContent = `$${product.price}`;
+            (document.getElementById('productMainImg') as HTMLImageElement).src = product.imageUrl;
+
+            const ratingEl = document.getElementById('productRating');
+            if (ratingEl) {
+                ratingEl.innerHTML = `
+                    <span class="product-rating__stars">${renderStars(product.rating)}</span>
+                    <span class="product-rating__count">(1 Clients Review)</span>`;
+            }
+
+            const setSelect = (id: string, value: string) => {
+                const sel = document.getElementById(id) as HTMLSelectElement | null;
+                if (!sel) return;
+                const lower = value.toLowerCase();
+                Array.from(sel.options).forEach(opt => {
+                    if (opt.value.toLowerCase() === lower || opt.text.toLowerCase() === lower) {
+                        sel.value = opt.value;
+                    }
+                });
+            };
+            setSelect('productSize', product.size);
+            setSelect('productColor', product.color);
+            setSelect('productCategory', product.category);
+
+            const thumbs = document.getElementById('productThumbs');
+            if (thumbs) {
+                const galleryImages = [
+                    product.imageUrl,
+                    '../assets/images/suitcase-detail1.png',
+                    '../assets/images/suitcase-detail2.png',
+                    '../assets/images/suitcase-detail3.png',
+                ];
+                thumbs.innerHTML = galleryImages
+                    .map(src => `<img src="${src}" alt="${product.name}">`)
+                    .join('');
+                thumbs.querySelectorAll('img').forEach((img, i) => {
+                    if (i === 0) img.classList.add('active');
+                    img.addEventListener('click', () => {
+                        (document.getElementById('productMainImg') as HTMLImageElement).src = img.src;
+                        thumbs.querySelectorAll('img').forEach(t => t.classList.remove('active'));
+                        img.classList.add('active');
+                    });
+                });
+            }
+        }
+    }
+
+    const alsoLike = document.getElementById('alsoLike');
+    if (alsoLike) {
+        const others = all.filter(p => p.id !== id).sort(() => Math.random() - 0.5).slice(0, 4);
+        alsoLike.innerHTML = others.map(renderAlsoLikeCard).join('');
+    }
+
+    const starPicker = document.getElementById('starPicker');
+    if (starPicker) {
+        let selected = 0;
+        const stars = starPicker.querySelectorAll<HTMLSpanElement>('span');
+
+        stars.forEach(star => {
+            star.addEventListener('mouseenter', () => {
+                const val = Number(star.dataset['value']);
+                stars.forEach(s => s.classList.toggle('active', Number(s.dataset['value']) <= val));
+            });
+            star.addEventListener('click', () => {
+                selected = Number(star.dataset['value']);
+            });
+        });
+
+        starPicker.addEventListener('mouseleave', () => {
+            stars.forEach(s => s.classList.toggle('active', Number(s.dataset['value']) <= selected));
+        });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            const target = document.getElementById(`tab-${tab.dataset['tab']}`);
+            if (target) target.classList.add('active');
+        });
+    });
+}
+
+init();
