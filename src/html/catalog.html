@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Shop — Catalog</title>
+  <link rel="stylesheet" href="../dist/css/main.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__top">
+      <div class="container header__top-inner">
+        <div class="header__socials">
+          <a href="#"><img src="../assets/icons/facebook.png" alt="Facebook"></a>
+          <a href="#"><img src="../assets/icons/twitter.png" alt="Twitter"></a>
+          <a href="#"><img src="../assets/icons/instagram.png" alt="Instagram"></a>
+        </div>
+        <a href="../index.html" class="header__logo">
+          <img src="../assets/icons/logo.png" alt="Best Shop">
+          <span>BEST SHOP</span>
+        </a>
+        <div class="header__actions">
+          <button class="header__account" id="accountBtn" aria-label="Account">
+            <img src="../assets/icons/user.png" alt="Account">
+          </button>
+          <a href="cart.html" class="header__cart" aria-label="Cart">
+            <img src="../assets/icons/shopping-cart.png" alt="Cart">
+            <span class="cart-counter" id="cartCounter">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="header__nav">
+      <div class="container">
+        <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+        <ul class="nav__list" id="navList">
+          <li><a href="../index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="catalog.html">Catalog ▾</a>
+            <ul class="dropdown">
+              <li><a href="catalog.html?category=suitcases">Suitcases</a></li>
+              <li><a href="catalog.html?category=carry-ons">Carry-ons</a></li>
+              <li><a href="catalog.html?category=luggage+sets">Luggage Sets</a></li>
+              <li><a href="catalog.html?category=kids%27+luggage">Kids' Luggage</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="catalog-controls">
+        <p class="catalog-showing" id="catalogShowing"></p>
+        <div class="catalog-controls__right">
+          <select id="sortSelect" class="catalog-sort-select">
+            <option value="default">Default Sorting</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="popularity">Popularity</option>
+            <option value="rating">Rating</option>
+          </select>
+          <div class="catalog-search">
+            <input type="text" id="searchInput" placeholder="Search Models">
+            <button id="searchBtn"><img src="../assets/icons/search.png" alt="Search" width="16" height="16"></button>
+          </div>
+        </div>
+      </div>
+      <div class="catalog-layout">
+        <div class="catalog-main">
+          <div class="products__grid" id="catalogGrid"></div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+        <aside class="catalog-sidebar">
+          <h3>Top Best Sets</h3>
+          <div id="topBestSets"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__benefits">
+      <div class="container">
+        <div class="footer__benefits-label">Our Benefits</div>
+        <div class="footer__benefits-grid">
+          <div class="benefit">
+            <img src="../assets/icons/benefit1.png" alt="">
+            <p>Velit nisl sodales eget donec quis, volutpat orci.</p>
+          </div>
+          <div class="benefit">
+            <img src="../assets/icons/benefit2.png" alt="">
+            <p>Dolor av varius. Morbi fermentum velit nisl.</p>
+          </div>
+          <div class="benefit">
+            <img src="../assets/icons/benefit3.png" alt="">
+            <p>Malesuada fames ac ante ipsum primis in faucibus.</p>
+          </div>
+          <div class="benefit">
+            <img src="../assets/icons/benefit4.png" alt="">
+            <p>Nisl sodales eget donec quis, volutpat orci.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__main">
+      <div class="container footer__inner">
+        <div class="footer__left">
+          <div class="footer__columns">
+            <div class="footer__col">
+              <h4>About Us</h4>
+              <ul>
+                <li><a href="#">Organisation</a></li>
+                <li><a href="#">Partners</a></li>
+                <li><a href="#">Clients</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h4>Interesting Links</h4>
+              <ul>
+                <li><a href="#">Photo Gallery</a></li>
+                <li><a href="#">Our Team</a></li>
+                <li><a href="#">Socials</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h4>Achievements</h4>
+              <ul>
+                <li><a href="#">Winning Awards</a></li>
+                <li><a href="#">Press</a></li>
+                <li><a href="#">Our Amazing Clients</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer__shipping">
+            <h4>Shipping Information</h4>
+            <p>Nulla eleifend pulvinar purus, molestie euismod odio imperdiet ac. Ut sit amet erat nec nibh rhoncus
+              varius in non lorem. Donec interdum, lectus in convallis pulvinar, enim elit porta sapien, vel
+              finibus erat felis sed neque. Etiam aliquet neque sagittis erat tincidunt aliquam.</p>
+          </div>
+        </div>
+        <div class="footer__col footer__col--contact">
+          <h4>Contact Us</h4>
+          <p>Bendum dolor eu varius. Morbi fermentum velitsodales egetonec. volutpat orci. Sed ipsum felis,
+            tristique egestas et, convallis ac velitn consequat nec luctus.</p>
+          <div class="footer__contact-details">
+            <div class="footer__contact-item">
+              <div class="footer__contact-icon"><img src="../assets/icons/phone.png" alt="Phone"></div>
+              <span>Phone: (+63) 236 6322</span>
+            </div>
+            <div class="footer__contact-item">
+              <div class="footer__contact-icon"><img src="../assets/icons/mail.png" alt="Email"></div>
+              <span>public@news.com</span>
+            </div>
+            <div class="footer__contact-item">
+              <div class="footer__contact-icon"><img src="../assets/icons/clock.png" alt="Hours"></div>
+              <span>Mon - Fri: 10am - 6pm<br>Sat - Sun: 10am - 6pm</span>
+            </div>
+            <div class="footer__contact-item">
+              <div class="footer__contact-icon"><img src="../assets/icons/location.png" alt="Location"></div>
+              <span>639 Jade Valley,<br>Washington Dc</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__copy">
+      <p>© Copyright 2025</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../dist/js/main.js"></script>
+  <script type="module" src="../dist/js/catalog.js"></script>
+</body>
+
+</html>
