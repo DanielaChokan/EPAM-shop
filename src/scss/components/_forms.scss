@@ -1,0 +1,62 @@
+@use '../abstracts/variables' as *;
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: $spacing-md;
+
+    label {
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    input,
+    textarea,
+    select {
+        border: 1px solid $color-border;
+        padding: 10px 12px;
+        width: 100%;
+
+        &:focus {
+            outline: 2px solid $color-primary;
+        }
+
+        &.is-invalid {
+            border-color: red;
+        }
+    }
+}
+
+.form-error {
+    color: red;
+    font-size: 0.8rem;
+    min-height: 1rem;
+}
+
+.form-status {
+    font-weight: 600;
+    margin-top: $spacing-sm;
+}
+
+.form-status--success {
+    color: green;
+}
+
+.form-status--error {
+    color: red;
+}
+
+.input-eye {
+    position: relative;
+
+    button {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+}

@@ -12,10 +12,9 @@
 @use 'pages/cart';
 @use 'pages/about';
 @use 'pages/product-details';
+@use 'pages/contact';
 
 .page-hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-        url('../assets/images/hero-bg.jpg') center/cover;
     color: white;
     text-align: center;
     padding: $spacing-xl $spacing-md;
