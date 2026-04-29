@@ -166,18 +166,53 @@
     }
 }
 
+.categories__slider {
+    position: relative;
+    padding: 0 $spacing-lg;
+
+    .slider__btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        background: $color-white;
+        border: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+        font-size: 1.1rem;
+        color: $color-dark;
+        transition: background 0.2s, color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            background: $color-primary;
+            color: $color-white;
+        }
+
+        &--prev {
+            left: 0;
+        }
+
+        &--next {
+            right: 0;
+        }
+    }
+}
+
+.categories__track-wrapper {
+    overflow: hidden;
+    padding-bottom: 8px;
+}
+
 .categories__grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
     gap: $spacing-md;
-
-    @include respond-to('tablet') {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    @include respond-to('mobile') {
-        grid-template-columns: 1fr;
-    }
+    will-change: transform;
 }
 
 .category-card {
@@ -185,6 +220,14 @@
     overflow: hidden;
     aspect-ratio: 1/2;
     cursor: pointer;
+
+    &:hover img {
+        transform: scale(1.08);
+    }
+
+    &:hover::after {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%);
+    }
 
     &::after {
         content: '';
@@ -199,14 +242,6 @@
         height: 100%;
         object-fit: cover;
         transition: transform 0.4s ease;
-    }
-
-    &:hover img {
-        transform: scale(1.08);
-    }
-
-    &:hover::after {
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%);
     }
 
     &__content {
@@ -225,27 +260,20 @@
 
         p {
             font-size: 0.9rem;
-            opacity: 0.85; 
+            opacity: 0.85;
             line-height: 1.5;
         }
     }
 }
 
 .offer-banner {
-    background: url('../../assets/images/offer-of-the-month.png') center/cover no-repeat;
     margin: $spacing-xl auto;
-    position: relative;
-    overflow: hidden;
-
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.38);
-    }
 
     &__inner {
+        background: url('../../assets/images/offer-of-the-month.png') center/cover no-repeat;
         position: relative;
+        overflow: hidden;
+
         z-index: 1;
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -253,6 +281,14 @@
         padding: $spacing-xl 60px;
         min-height: 280px;
         color: white;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.38);
+            z-index: -1;
+        }
 
         @include respond-to('tablet') {
             grid-template-columns: 1fr;

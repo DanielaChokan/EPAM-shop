@@ -97,35 +97,41 @@
                 <h2>Travel suitcases</h2>
                 <p>Duis vestibulum elit vel neque pharetra</p>
             </div>
-            <div class="categories__grid">
-                <div class="category-card">
-                    <img src="assets/images/cat1.png" alt="Category">
-                    <div class="category-card__content">
-                        <h3>Duis vestibulum elit vel neque.</h3>
-                        <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+            <div class="categories__slider">
+                <button class="slider__btn slider__btn--prev" id="sliderPrev" aria-label="Previous">&#10094;</button>
+                <div class="categories__track-wrapper">
+                    <div class="categories__grid" id="categoriesSlider">
+                        <div class="category-card">
+                            <img src="assets/images/cat1.png" alt="Category">
+                            <div class="category-card__content">
+                                <h3>Duis vestibulum elit vel neque.</h3>
+                                <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                            </div>
+                        </div>
+                        <div class="category-card">
+                            <img src="assets/images/cat2.png" alt="Category">
+                            <div class="category-card__content">
+                                <h3>Neque vestibulum elit nequvel.</h3>
+                                <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                            </div>
+                        </div>
+                        <div class="category-card">
+                            <img src="assets/images/cat3.png" alt="Category">
+                            <div class="category-card__content">
+                                <h3>Elituis stibulum elit velneque.</h3>
+                                <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                            </div>
+                        </div>
+                        <div class="category-card">
+                            <img src="assets/images/cat4.png" alt="Category">
+                            <div class="category-card__content">
+                                <h3>Vel vestibulum elit tuvel euqen.</h3>
+                                <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="category-card">
-                    <img src="assets/images/cat2.png" alt="Category">
-                    <div class="category-card__content">
-                        <h3>Neque vestibulum elit nequvel.</h3>
-                        <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
-                    </div>
-                </div>
-                <div class="category-card">
-                    <img src="assets/images/cat3.png" alt="Category">
-                    <div class="category-card__content">
-                        <h3>Elituis stibulum elit velneque.</h3>
-                        <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
-                    </div>
-                </div>
-                <div class="category-card">
-                    <img src="assets/images/cat4.png" alt="Category">
-                    <div class="category-card__content">
-                        <h3>Vel vestibulum elit tuvel euqen.</h3>
-                        <p>Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
-                    </div>
-                </div>
+                <button class="slider__btn slider__btn--next" id="sliderNext" aria-label="Next">&#10095;</button>
             </div>
         </section>
 
@@ -134,52 +140,7 @@
                 <h2>Selected Products</h2>
                 <p>Duis vestibulum elit vel neque pharetra</p>
             </div>
-            <div class="products__grid" id="selectedProducts">
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <span class="product-card__badge">SALE</span>
-                        <img class="product-card__img" src="assets/images/prod1.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$250</p>
-                        <button class="btn btn--primary">Add To Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <span class="product-card__badge">SALE</span>
-                        <img class="product-card__img" src="assets/images/prod2.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$200</p>
-                        <button class="btn btn--primary">Add To Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <span class="product-card__badge">SALE</span>
-                        <img class="product-card__img" src="assets/images/prod3.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$300</p>
-                        <button class="btn btn--primary">Add To Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <span class="product-card__badge">SALE</span>
-                        <img class="product-card__img" src="assets/images/prod4.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$350</p>
-                        <button class="btn btn--primary">Add To Cart</button>
-                    </div>
-                </div>
-            </div>
+            <div class="products__grid" id="selectedProducts"></div>
         </section>
 
         <section class="offer-banner container">
@@ -202,50 +163,7 @@
                 <h2>New Products Arrival</h2>
                 <p>Duis vestibulum elit vel neque pharetra</p>
             </div>
-            <div class="products__grid" id="newProducts">
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <img class="product-card__img" src="assets/images/prod5.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$150</p>
-                        <button class="btn btn--primary">View Product</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <span class="product-card__badge">SALE</span>
-                        <img class="product-card__img" src="assets/images/prod6.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$450</p>
-                        <button class="btn btn--primary">View Product</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <img class="product-card__img" src="assets/images/prod7.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$250</p>
-                        <button class="btn btn--primary">View Product</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-card__img-wrapper">
-                        <span class="product-card__badge">SALE</span>
-                        <img class="product-card__img" src="assets/images/prod8.png" alt="Suitcase">
-                    </div>
-                    <div class="product-card__body">
-                        <p class="product-card__name">Vel vestibulum elit tuvel euqen.</p>
-                        <p class="product-card__price">$200</p>
-                        <button class="btn btn--primary">View Product</button>
-                    </div>
-                </div>
-            </div>
+            <div class="products__grid" id="newProducts"></div>
         </section>
 
         <section class="testimonials container">
@@ -305,7 +223,7 @@
                 <div class="footer__left">
                     <div class="footer__columns">
                         <div class="footer__col">
-                            <h4>About Us</h4>
+                            <h4><a href="html/about.html">About Us</a></h4>
                             <ul>
                                 <li><a href="#">Organisation</a></li>
                                 <li><a href="#">Partners</a></li>
@@ -337,7 +255,7 @@
                     </div>
                 </div>
                 <div class="footer__col footer__col--contact">
-                    <h4>Contact Us</h4>
+                    <h4><a href="html/contact.html">Contact Us</a></h4>
                     <p>Bendum dolor eu varius. Morbi fermentum velitsodales egetonec. volutpat orci. Sed ipsum felis,
                         tristique egestas et, convallis ac velitn consequat nec luctus.</p>
                     <div class="footer__contact-details">

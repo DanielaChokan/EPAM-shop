@@ -74,6 +74,17 @@
         font-size: 0.95rem;
     }
 
+    &__col h4 a {
+        color: $color-dark;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    &__col h4 a:hover {
+        color: $color-primary;
+    }
+
     &__col li {
         margin-bottom: $spacing-sm;
     }
