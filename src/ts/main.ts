@@ -27,3 +27,90 @@ function initCartCounter(): void {
 }
 
 initCartCounter();
+
+function initLoginModal(): void {
+    const accountBtn = document.getElementById('accountBtn');
+    const modal = document.getElementById('loginModal');
+    if (!accountBtn || !modal) return;
+
+    const form = modal.querySelector<HTMLFormElement>('#loginForm');
+    const emailInput = modal.querySelector<HTMLInputElement>('#loginEmail');
+    const passwordInput = modal.querySelector<HTMLInputElement>('#loginPassword');
+    const emailError = modal.querySelector<HTMLElement>('#loginEmailError');
+    const passwordError = modal.querySelector<HTMLElement>('#loginPasswordError');
+    const toggleBtn = modal.querySelector<HTMLButtonElement>('#loginToggle');
+    const closeBtn = modal.querySelector<HTMLButtonElement>('#loginClose');
+    const overlay = modal.querySelector<HTMLElement>('.modal__overlay');
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const setModalState = (isOpen: boolean): void => {
+        modal.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        if (!isOpen) return;
+        clearErrors();
+        form?.reset();
+        if (passwordInput) passwordInput.type = 'password';
+        if (toggleBtn) {
+            toggleBtn.setAttribute('aria-pressed', 'false');
+            toggleBtn.setAttribute('aria-label', 'Show password');
+            const eyeOpen = toggleBtn.querySelector<SVGElement>('.eye-icon--open');
+            const eyeClosed = toggleBtn.querySelector<SVGElement>('.eye-icon--closed');
+            if (eyeOpen) eyeOpen.style.display = '';
+            if (eyeClosed) eyeClosed.style.display = 'none';
+        }
+    };
+
+    const clearErrors = (): void => {
+        if (emailError) emailError.textContent = '';
+        if (passwordError) passwordError.textContent = '';
+        emailInput?.classList.remove('is-invalid');
+        passwordInput?.classList.remove('is-invalid');
+    };
+
+    const openModal = (): void => setModalState(true);
+    const closeModal = (): void => setModalState(false);
+
+    accountBtn.addEventListener('click', openModal);
+    overlay?.addEventListener('click', closeModal);
+    closeBtn?.addEventListener('click', closeModal);
+
+    toggleBtn?.addEventListener('click', () => {
+        if (!passwordInput || !toggleBtn) return;
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        const eyeOpen = toggleBtn.querySelector<SVGElement>('.eye-icon--open');
+        const eyeClosed = toggleBtn.querySelector<SVGElement>('.eye-icon--closed');
+        if (eyeOpen) eyeOpen.style.display = isHidden ? 'none' : '';
+        if (eyeClosed) eyeClosed.style.display = isHidden ? '' : 'none';
+    });
+
+    form?.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!emailInput || !passwordInput) return;
+        clearErrors();
+
+        let isValid = true;
+        const emailValue = emailInput.value.trim();
+        const passwordValue = passwordInput.value.trim();
+
+        if (!emailPattern.test(emailValue)) {
+            isValid = false;
+            if (emailError) emailError.textContent = 'Enter a valid email address.';
+            emailInput.classList.add('is-invalid');
+        }
+
+        if (!passwordValue) {
+            isValid = false;
+            if (passwordError) passwordError.textContent = 'Password is required.';
+            passwordInput.classList.add('is-invalid');
+        }
+
+        if (isValid) {
+            closeModal();
+        }
+    });
+}
+
+initLoginModal();

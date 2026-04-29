@@ -43,14 +43,17 @@
     &__content {
         position: relative;
         background: white;
-        border-radius: 8px;
         padding: $spacing-xl;
         width: 100%;
-        max-width: 420px;
+        max-width: 500px;
         z-index: 1;
 
         h2 {
             margin-bottom: $spacing-lg;
+        }
+
+        .form-group input {
+            border-color: $color-primary;
         }
     }
 
@@ -118,18 +121,4 @@
             right: $spacing-md;
         }
     }
-}
-
-.popup {
-    position: fixed;
-    top: $spacing-lg;
-    right: $spacing-lg;
-    background: white;
-    border: 1px solid $color-border;
-    box-shadow: $shadow-card;
-    padding: $spacing-md;
-    border-radius: 8px;
-    z-index: 9000;
-    @include flex-between;
-    gap: $spacing-md;
 }

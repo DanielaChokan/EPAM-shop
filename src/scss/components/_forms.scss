@@ -7,7 +7,7 @@
     margin-bottom: $spacing-md;
 
     label {
-        font-weight: 600;
+        font-weight: 400;
         font-size: 0.9rem;
     }
 
@@ -26,6 +26,10 @@
             border-color: red;
         }
     }
+}
+
+.required {
+    color: $color-primary;
 }
 
 .form-error {
@@ -50,13 +54,35 @@
 .input-eye {
     position: relative;
 
+    input {
+        padding-right: 42px;
+    }
+
     button {
         position: absolute;
         right: 10px;
-        top: 50%;
-        transform: translateY(-50%);
+        bottom: calc(1rem + 12px);
         background: none;
         border: none;
         cursor: pointer;
+        line-height: 0;
     }
+}
+
+.login-aux {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: $spacing-md 0 $spacing-lg;
+    font-size: 0.85rem;
+
+    a {
+        color: $color-primary;
+        font-weight: 600;
+        text-decoration: none;
+    }
+}
+
+.login-submit {
+    width: 100%;
 }
