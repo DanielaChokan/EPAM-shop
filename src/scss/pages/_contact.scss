@@ -6,7 +6,7 @@
         url('../../assets/images/banner-contact-us.png');
     background-size: cover;
     background-position: center;
-    min-height: 480px;
+    min-height: 300px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -18,7 +18,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: $spacing-lg;
-    padding: $spacing-xl 0;
+    padding-block: $spacing-xl;
     text-align: center;
 
     &__icon {
@@ -70,7 +70,7 @@
 .contact-form-section {
     display: flex;
     gap: $spacing-xl;
-    padding: $spacing-xl 0;
+    padding-block: $spacing-xl;
     align-items: stretch;
 
     &__image {
