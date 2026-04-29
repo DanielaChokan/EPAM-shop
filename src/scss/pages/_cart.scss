@@ -3,9 +3,9 @@
 
 $cart-dark: #504E4A;
 
-.page-hero {
+.page-hero.page-hero--cart {
     background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-        url('../../assets/images/banner-cart.jpg');
+        url('../../assets/images/banner-cart.png');
     background-size: cover;
     background-position: center;
     min-height: 300px;
@@ -20,7 +20,7 @@ $cart-dark: #504E4A;
     display: grid;
     grid-template-columns: 1fr 340px;
     gap: $spacing-xl;
-    padding: $spacing-xl 0;
+    padding-block: $spacing-xl;
 
     @include respond-to('tablet') {
         grid-template-columns: 1fr;
@@ -102,7 +102,6 @@ $cart-dark: #504E4A;
         width: 40px;
         text-align: center;
         border: 1px solid $color-border;
-        border-radius: 4px;
         padding: 4px;
     }
 }
@@ -165,7 +164,7 @@ $cart-dark: #504E4A;
     text-align: center;
     font-size: 1.2rem;
     font-weight: 600;
-    padding: $spacing-lg 0;
+    padding-block: $spacing-xl;
     color: white;
 }
 

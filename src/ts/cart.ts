@@ -48,6 +48,7 @@ function renderCart(): void {
     const cartEmpty = document.getElementById('cartEmpty') as HTMLParagraphElement | null;
     const cartTable = document.getElementById('cartTable') as HTMLTableElement | null;
     const cartActionsEl = document.querySelector<HTMLElement>('.cart-actions');
+    const cartSummary = document.querySelector<HTMLElement>('.cart-summary');
 
     if (!tbody) return;
 
@@ -55,10 +56,12 @@ function renderCart(): void {
         if (cartTable) cartTable.style.display = 'none';
         if (cartEmpty) cartEmpty.removeAttribute('hidden');
         if (cartActionsEl) cartActionsEl.style.display = 'none';
+        if (cartSummary) cartSummary.style.display = 'none';
     } else {
         if (cartTable) cartTable.style.display = '';
         if (cartEmpty) cartEmpty.setAttribute('hidden', '');
         if (cartActionsEl) cartActionsEl.style.display = '';
+        if (cartSummary) cartSummary.style.display = '';
 
         tbody.innerHTML = cart.map((item, idx) => `
             <tr>
