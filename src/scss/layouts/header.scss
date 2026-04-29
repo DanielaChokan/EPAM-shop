@@ -75,6 +75,10 @@
 
     &__nav {
         background: $color-white;
+
+        .container {
+            position: relative;
+        }
     }
 }
 
@@ -183,6 +187,8 @@
         padding: $spacing-md;
         gap: $spacing-sm;
         box-shadow: $shadow-card;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
 
         &.is-open {
             display: flex;
@@ -200,5 +206,29 @@
         li a {
             text-align: left;
         }
+    }
+
+    .has-dropdown.is-open .dropdown {
+        display: block;
+    }
+}
+
+@include respond-to('mobile') {
+    .header__top-inner {
+        padding: $spacing-md;
+    }
+
+    .header__logo {
+        font-size: 1.3rem;
+        gap: 8px;
+
+        img {
+            width: 32px;
+            height: 32px;
+        }
+    }
+
+    .header__actions {
+        gap: $spacing-md;
     }
 }

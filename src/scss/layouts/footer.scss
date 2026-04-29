@@ -39,7 +39,7 @@
     &__inner {
         display: grid;
         grid-template-columns: 3fr 2fr;
-        gap: 150px;
+        gap: clamp(#{$spacing-lg}, 8%, 150px);
         align-items: stretch;
 
         @include respond-to('tablet') {

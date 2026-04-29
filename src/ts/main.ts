@@ -14,6 +14,65 @@ function setActiveNavLink(): void {
 
 setActiveNavLink();
 
+function initMobileNav(): void {
+    const hamburger = document.getElementById('hamburger');
+    const navList = document.getElementById('navList');
+    if (!hamburger || !navList) return;
+
+    const closeMenu = (): void => {
+        navList.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+    };
+
+    const toggleMenu = (): void => {
+        const isOpen = navList.classList.toggle('is-open');
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+    };
+
+    hamburger.setAttribute('aria-controls', 'navList');
+    hamburger.setAttribute('aria-expanded', 'false');
+
+    hamburger.addEventListener('click', event => {
+        event.stopPropagation();
+        toggleMenu();
+    });
+
+    document.addEventListener('click', event => {
+        const target = event.target as Node;
+        if (!navList.contains(target) && !hamburger.contains(target)) {
+            closeMenu();
+        }
+    });
+
+    navList.querySelectorAll<HTMLAnchorElement>('a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 1024) {
+                closeMenu();
+            }
+        });
+    });
+
+    navList.querySelectorAll<HTMLAnchorElement>('.has-dropdown > a').forEach(link => {
+        link.addEventListener('click', event => {
+            if (window.innerWidth <= 1024) {
+                event.preventDefault();
+                link.parentElement?.classList.toggle('is-open');
+            }
+        });
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) {
+            closeMenu();
+            navList.querySelectorAll('.has-dropdown').forEach(item => {
+                item.classList.remove('is-open');
+            });
+        }
+    });
+}
+
+initMobileNav();
+
 function initCartCounter(): void {
     try {
         const cart = JSON.parse(localStorage.getItem('cart') ?? '[]') as Array<{ quantity: number }>;

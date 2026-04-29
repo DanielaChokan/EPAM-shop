@@ -63,7 +63,7 @@
     }
 
     @include respond-to('mobile') {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
     }
 }
 
@@ -109,6 +109,12 @@
         &__image {
             max-width: 100%;
             flex: unset;
+            min-height: 240px;
+            position: relative;
         }
+    }
+
+    @include respond-to('mobile') {
+        gap: $spacing-lg;
     }
 }

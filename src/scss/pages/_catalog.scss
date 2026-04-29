@@ -20,12 +20,23 @@
     padding: $spacing-lg 0 $spacing-md;
     border-bottom: 1px solid $color-border;
     margin-bottom: $spacing-lg;
+
+    @include respond-to('tablet') {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-md;
+    }
 }
 
 .catalog-controls__right {
     display: flex;
     align-items: center;
     gap: $spacing-md;
+
+    @include respond-to('tablet') {
+        width: 100%;
+        flex-wrap: wrap;
+    }
 }
 
 .catalog-sort-select {
@@ -37,6 +48,10 @@
     cursor: pointer;
     background-color: white;
     color: inherit;
+
+    @include respond-to('tablet') {
+        flex: 1 1 200px;
+    }
 }
 
 .filter-dropdown {
@@ -90,7 +105,7 @@
         border: none;
         outline: none;
         padding: 8px 12px;
-        min-width: 200px;
+        min-width: 0;
         font-size: 0.9rem;
     }
 
@@ -107,6 +122,10 @@
         &:hover {
             color: $color-primary;
         }
+    }
+
+    @include respond-to('tablet') {
+        flex: 1 1 240px;
     }
 }
 
@@ -158,6 +177,14 @@
 .catalog-main .products__grid {
     grid-template-columns: repeat(3, 1fr);
     row-gap: $spacing-xl;
+
+    @include respond-to('tablet') {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('mobile') {
+        grid-template-columns: 1fr;
+    }
 }
 
 .catalog-sidebar {

@@ -22,6 +22,11 @@
     h1 {
         margin-bottom: $spacing-sm;
     }
+
+    @include respond-to('desktop') {
+        min-height: 600px;
+        padding: 120px $spacing-lg;
+    }
 }
 
 .modal {
@@ -120,5 +125,44 @@
         &--next {
             right: $spacing-md;
         }
+    }
+}
+
+@include respond-to('tablet') {
+    .slider {
+        max-height: 380px;
+
+        &__slide img {
+            height: 380px;
+        }
+
+        &__text h1 {
+            font-size: 2.2rem;
+        }
+    }
+}
+
+@include respond-to('mobile') {
+    .slider {
+        max-height: 260px;
+
+        &__slide img {
+            height: 260px;
+        }
+
+        &__text h1 {
+            font-size: 1.6rem;
+        }
+
+        &__btn {
+            font-size: 1.5rem;
+            padding: 6px 10px;
+        }
+    }
+}
+
+@include respond-to('mobile') {
+    .modal__content {
+        padding: $spacing-lg;
     }
 }

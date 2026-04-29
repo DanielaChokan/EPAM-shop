@@ -27,11 +27,22 @@
         margin-bottom: $spacing-md;
         display: block;
     }
+
+    @include respond-to('mobile') {
+        #productMainImg {
+            min-height: 240px;
+            max-height: 360px;
+        }
+    }
 }
 
 .product-thumbnails {
     display: flex;
     gap: $spacing-sm;
+
+    @include respond-to('mobile') {
+        flex-wrap: wrap;
+    }
 
     img {
         flex: 1;
@@ -132,6 +143,11 @@
     gap: $spacing-sm;
     margin-bottom: $spacing-lg;
 
+    @include respond-to('mobile') {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .qty__group {
         display: flex;
         align-items: center;
@@ -213,6 +229,11 @@
     justify-content: center;
     margin-bottom: $spacing-lg;
 
+    @include respond-to('mobile') {
+        flex-wrap: wrap;
+        gap: $spacing-sm;
+    }
+
     .tab {
         background: none;
         border: none;
@@ -226,6 +247,11 @@
         border-bottom: 3px solid transparent;
         margin-bottom: -2px;
         transition: color 0.2s, border-color 0.2s;
+
+        @include respond-to('mobile') {
+            padding: $spacing-sm $spacing-md;
+            font-size: 0.8rem;
+        }
 
         &.active {
             color: $color-dark;
@@ -381,6 +407,10 @@
             display: flex;
             gap: $spacing-md;
             margin-bottom: $spacing-md;
+
+            @include respond-to('mobile') {
+                flex-direction: column;
+            }
 
             input {
                 flex: 1;

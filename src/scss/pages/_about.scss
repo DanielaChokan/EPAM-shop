@@ -114,6 +114,16 @@
 
     @include respond-to('tablet') {
         flex-direction: column;
+
+        &__text {
+            padding: 0;
+            align-items: center;
+            text-align: center;
+        }
+
+        &__image {
+            min-height: 260px;
+        }
     }
 }
 
@@ -140,6 +150,10 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: $spacing-lg;
+
+    @include respond-to('tablet') {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
     @include respond-to('mobile') {
         grid-template-columns: 1fr;
@@ -171,7 +185,7 @@
 
 .about-offer {
     background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url('../assets/images/offer-bg.jpg') center/cover;
+        url('../../assets/images/discount.png') center/cover;
     color: white;
     padding: $spacing-xl;
 
@@ -182,7 +196,7 @@
         gap: $spacing-xl;
 
         h2 {
-            font-size: 5rem;
+            font-size: clamp(2.5rem, 8vw, 5rem);
         }
 
         h3 {
@@ -195,6 +209,7 @@
 
         @include respond-to('mobile') {
             flex-direction: column;
+            text-align: center;
         }
     }
 }

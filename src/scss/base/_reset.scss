@@ -12,6 +12,7 @@ body {
     font-family: $font-base;
     font-size: $font-size-base;
     color: $color-text;
+    overflow-x: hidden;
 }
 
 a {
@@ -19,8 +20,12 @@ a {
     color: inherit;
 }
 
-img {
+img,
+video,
+iframe,
+svg {
     max-width: 100%;
+    height: auto;
     display: block;
 }
 

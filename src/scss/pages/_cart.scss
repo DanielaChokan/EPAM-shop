@@ -29,11 +29,13 @@ $cart-dark: #504E4A;
 
 .cart-table-wrapper {
     grid-column: 1 / -1;
+    overflow-x: auto;
 }
 
 .cart-table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 640px;
 
     thead th {
         background: $cart-dark;
@@ -121,6 +123,11 @@ $cart-dark: #504E4A;
     gap: $spacing-md;
     flex-wrap: wrap;
     align-self: start;
+
+    @include respond-to('mobile') {
+        flex-direction: column;
+        width: 100%;
+    }
 
     .btn {
         text-transform: uppercase;

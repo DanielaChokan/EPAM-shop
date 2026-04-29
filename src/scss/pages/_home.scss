@@ -22,11 +22,19 @@
     background-color: #E7E8E9;
     padding: $spacing-xl 0 140px;
 
+    @include respond-to('desktop') {
+        padding: 120px 0 180px;
+    }
+
     &__inner {
         display: grid;
         grid-template-columns: 1fr 1fr;
         align-items: center;
         gap: $spacing-xl;
+
+        @include respond-to('desktop') {
+            gap: 100px;
+        }
 
         @include respond-to('tablet') {
             grid-template-columns: 1fr;
@@ -36,7 +44,7 @@
 
     &__content {
         h1 {
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
             line-height: 1.1;
             margin-bottom: $spacing-md;
             color: $color-dark;
@@ -261,7 +269,7 @@
 
     &__percent {
         display: block;
-        font-size: 10rem;
+        font-size: clamp(3.5rem, 12vw, 10rem);
         font-weight: 900;
         line-height: 0.9;
         letter-spacing: -4px;
