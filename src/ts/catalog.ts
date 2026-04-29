@@ -38,7 +38,7 @@ function renderCard(product: Product): string {
             <div class="product-card__body">
                 <p class="product-card__name">${product.name}</p>
                 <p class="product-card__price">$${product.price}</p>
-                <button class="btn btn--primary add-to-cart-btn" onclick="event.preventDefault();event.stopPropagation()">Add To Cart</button>
+                <button class="btn btn--primary add-to-cart-btn">Add To Cart</button>
             </div>
         </a>`;
 }
@@ -86,9 +86,9 @@ function renderSidebar(): void {
     const container = document.getElementById('topBestSets');
     if (!container) return;
 
-    const topProducts = [...allProducts]
-        .filter(p => p.category === 'luggage sets')
-        .sort((a, b) => b.rating - a.rating)
+    const luggageSets = allProducts.filter(p => p.category === 'luggage sets');
+    const topProducts = [...luggageSets]
+        .sort(() => Math.random() - 0.5)
         .slice(0, 5);
 
     container.innerHTML = topProducts.map(p => `
@@ -113,18 +113,98 @@ function applySort(products: Product[], sortValue: string): Product[] {
     }
 }
 
-function update(): void {
+function getDropdownValue(id: string): string {
+    const btn = document.querySelector<HTMLButtonElement>(`#${id} > button`);
+    return btn?.dataset['value'] ?? '';
+}
+
+function setDropdownValue(id: string, value: string): void {
+    const dropdown = document.getElementById(id);
+    if (!dropdown) return;
+    const btn = dropdown.querySelector<HTMLButtonElement>(':scope > button');
+    if (!btn) return;
+    dropdown.querySelectorAll<HTMLLIElement>('.dropdown-menu li').forEach(li => {
+        const liValue = li.dataset['value'] ?? '';
+        li.classList.toggle('active', liValue === value);
+        if (liValue === value) btn.textContent = li.textContent ?? '';
+    });
+    btn.dataset['value'] = value;
+    dropdown.classList.toggle('filter-active', value !== '');
+}
+
+function initDropdowns(): void {
+    ['filterSize', 'filterColor', 'filterCategory', 'filterSales'].forEach(id => {
+        const dropdown = document.getElementById(id);
+        if (!dropdown) return;
+
+        const menu = dropdown.querySelector<HTMLUListElement>('.dropdown-menu');
+        dropdown.addEventListener('mouseleave', () => {
+            if (menu) {
+                menu.style.display = ''; 
+            }
+        });
+        dropdown.querySelectorAll<HTMLLIElement>('.dropdown-menu li').forEach(li => {
+            li.addEventListener('click', () => {
+                setDropdownValue(id, li.dataset['value'] ?? '');
+                update();
+
+                if (menu) {
+                    menu.style.display = 'none';
+                }
+            });
+        });
+    });
+}
+
+function updateFilterHighlights(): void {
+    ['filterSize', 'filterColor', 'filterCategory', 'filterSales'].forEach(id => {
+        const dropdown = document.getElementById(id);
+        if (!dropdown) return;
+        dropdown.classList.toggle('filter-active', getDropdownValue(id) !== '');
+    });
+}
+
+function showNotFoundModal(): void {
+    const modal = document.getElementById('notFoundModal');
+    if (modal) modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeNotFoundModal(): void {
+    const modal = document.getElementById('notFoundModal');
+    if (modal) modal.setAttribute('aria-hidden', 'true');
+}
+
+function update(fromSearch: boolean = false): void {
     const sortSelect = document.getElementById('sortSelect') as HTMLSelectElement | null;
     const searchInput = document.getElementById('searchInput') as HTMLInputElement | null;
+
     const query = searchInput?.value.toLowerCase().trim() ?? '';
     const sortValue = sortSelect?.value ?? 'default';
+    const sizeVal = getDropdownValue('filterSize');
+    const colorVal = getDropdownValue('filterColor');
+    const categoryVal = getDropdownValue('filterCategory');
+    const salesVal = getDropdownValue('filterSales');
 
     let result = [...allProducts];
     if (query) result = result.filter(p => p.name.toLowerCase().includes(query));
+    if (sizeVal) result = result.filter(p => p.size === sizeVal);
+    if (colorVal) result = result.filter(p => p.color === colorVal);
+    if (categoryVal) result = result.filter(p => p.category === categoryVal);
+    if (salesVal === 'true') result = result.filter(p => p.salesStatus === true);
+    else if (salesVal === 'false') result = result.filter(p => p.salesStatus === false);
     result = applySort(result, sortValue);
     filteredProducts = result;
     currentPage = 1;
+    updateFilterHighlights();
     renderGrid();
+
+    if (fromSearch && query && filteredProducts.length === 1) {
+        window.location.href = `product.html?id=${filteredProducts[0]!.id}`;
+        return;
+    }
+    if (fromSearch && filteredProducts.length === 0) {
+        showNotFoundModal();
+    }
 }
 
 async function init(): Promise<void> {
@@ -135,13 +215,19 @@ async function init(): Promise<void> {
     allProducts = json.data;
 
     if (urlCategory) {
-        filteredProducts = allProducts.filter(p => p.category === urlCategory);
-    } else {
-        filteredProducts = [...allProducts];
+        setDropdownValue('filterCategory', urlCategory);
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('category');
+        history.replaceState(null, '', cleanUrl.toString());
     }
 
     renderSidebar();
-    renderGrid();
+    initDropdowns();
+    update();
+
+    document.getElementById('notFoundClose')?.addEventListener('click', closeNotFoundModal);
+    document.getElementById('notFoundBtn')?.addEventListener('click', closeNotFoundModal);
+    document.getElementById('notFoundOverlay')?.addEventListener('click', closeNotFoundModal);
 
     document.getElementById('catalogGrid')?.addEventListener('click', (e: Event) => {
         const target = e.target as HTMLElement;
@@ -165,12 +251,34 @@ async function init(): Promise<void> {
 
     updateCartCounter(loadCart());
 
-    document.getElementById('sortSelect')?.addEventListener('change', update);
-    document.getElementById('searchBtn')?.addEventListener('click', update);
-    (document.getElementById('searchInput') as HTMLInputElement | null)
-        ?.addEventListener('keydown', (e: KeyboardEvent) => {
-            if (e.key === 'Enter') update();
-        });
+    document.getElementById('sortSelect')?.addEventListener('change', () => update());
+    document.getElementById('searchBtn')?.addEventListener('click', () => update(true));
+
+    let searchTimeout: ReturnType<typeof setTimeout>;
+    const searchInput = document.getElementById('searchInput') as HTMLInputElement | null;
+
+    searchInput?.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            update(true);
+        }, 300);
+    });
+
+    document.getElementById('clearFilters')?.addEventListener('click', () => {
+        setDropdownValue('filterSize', '');
+        setDropdownValue('filterColor', '');
+        setDropdownValue('filterCategory', '');
+        setDropdownValue('filterSales', '');
+        update();
+    });
+
+    const hideFiltersBtn = document.getElementById('hideFilters') as HTMLButtonElement | null;
+    const filtersRow = document.getElementById('filtersRow') as HTMLElement | null;
+    hideFiltersBtn?.addEventListener('click', () => {
+        if (!filtersRow || !hideFiltersBtn) return;
+        const isHidden = filtersRow.classList.toggle('catalog-filters__row--hidden');
+        hideFiltersBtn.textContent = isHidden ? 'SHOW FILTERS' : 'HIDE FILTERS';
+    });
 }
 
 init();
