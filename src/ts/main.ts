@@ -13,3 +13,17 @@ function setActiveNavLink(): void {
 }
 
 setActiveNavLink();
+
+function initCartCounter(): void {
+    try {
+        const cart = JSON.parse(localStorage.getItem('cart') ?? '[]') as Array<{ quantity: number }>;
+        const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const counter = document.getElementById('cartCounter');
+        if (!counter) return;
+        counter.textContent = String(total);
+        counter.style.display = total > 0 ? '' : 'none';
+    } catch {
+    }
+}
+
+initCartCounter();

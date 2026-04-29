@@ -1,4 +1,4 @@
-export {};
+import { addToCart, loadCart, updateCartCounter } from './cart-utils.js';
 
 interface Product {
     id: string;
@@ -30,7 +30,7 @@ function renderStars(rating: number): string {
 
 function renderCard(product: Product): string {
     return `
-        <a class="product-card" href="product.html?id=${product.id}">
+        <a class="product-card" href="product.html?id=${product.id}" data-product-id="${product.id}">
             <div class="product-card__img-wrapper">
                 ${product.salesStatus ? '<span class="product-card__badge">SALE</span>' : ''}
                 <img class="product-card__img" src="${product.imageUrl}" alt="${product.name}">
@@ -38,7 +38,7 @@ function renderCard(product: Product): string {
             <div class="product-card__body">
                 <p class="product-card__name">${product.name}</p>
                 <p class="product-card__price">$${product.price}</p>
-                <button class="btn btn--primary" onclick="event.preventDefault();event.stopPropagation()">Add To Cart</button>
+                <button class="btn btn--primary add-to-cart-btn" onclick="event.preventDefault();event.stopPropagation()">Add To Cart</button>
             </div>
         </a>`;
 }
@@ -142,6 +142,28 @@ async function init(): Promise<void> {
 
     renderSidebar();
     renderGrid();
+
+    document.getElementById('catalogGrid')?.addEventListener('click', (e: Event) => {
+        const target = e.target as HTMLElement;
+        if (!target.classList.contains('add-to-cart-btn')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const card = target.closest<HTMLElement>('[data-product-id]');
+        if (!card) return;
+        const product = allProducts.find(p => p.id === card.dataset['productId']);
+        if (!product) return;
+        addToCart({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            imageUrl: product.imageUrl,
+            color: product.color,
+            size: product.size,
+            quantity: 1
+        });
+    });
+
+    updateCartCounter(loadCart());
 
     document.getElementById('sortSelect')?.addEventListener('change', update);
     document.getElementById('searchBtn')?.addEventListener('click', update);

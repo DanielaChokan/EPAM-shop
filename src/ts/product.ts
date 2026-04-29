@@ -1,4 +1,4 @@
-export {};
+import { addToCart, loadCart, updateCartCounter } from './cart-utils.js';
 
 interface Product {
     id: string;
@@ -119,6 +119,44 @@ async function init(): Promise<void> {
             stars.forEach(s => s.classList.toggle('active', Number(s.dataset['value']) <= selected));
         });
     }
+
+    const qtyInput = document.getElementById('qtyInput') as HTMLInputElement | null;
+    const qtyMinus = document.getElementById('qtyMinus');
+    const qtyPlus = document.getElementById('qtyPlus');
+
+    qtyMinus?.addEventListener('click', () => {
+        if (!qtyInput) return;
+        const val = parseInt(qtyInput.value);
+        if (val > 1) qtyInput.value = String(val - 1);
+    });
+
+    qtyPlus?.addEventListener('click', () => {
+        if (!qtyInput) return;
+        qtyInput.value = String(parseInt(qtyInput.value) + 1);
+    });
+
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    if (addToCartBtn && id) {
+        const product = all.find(p => p.id === id);
+        if (product) {
+            addToCartBtn.addEventListener('click', () => {
+                const sizeEl = document.getElementById('productSize') as HTMLSelectElement | null;
+                const colorEl = document.getElementById('productColor') as HTMLSelectElement | null;
+                const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value) || 1) : 1;
+                addToCart({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    imageUrl: product.imageUrl,
+                    color: colorEl?.value || product.color,
+                    size: sizeEl?.value || product.size,
+                    quantity: qty
+                });
+            });
+        }
+    }
+
+    updateCartCounter(loadCart());
 
     document.querySelectorAll<HTMLButtonElement>('.tab').forEach(tab => {
         tab.addEventListener('click', () => {
