@@ -5,7 +5,7 @@
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: $spacing-xl;
-    padding: $spacing-xl 0;
+    padding-block: $spacing-xl;
 
     @include respond-to('tablet') {
         grid-template-columns: 1fr;
@@ -23,7 +23,6 @@
         max-height: 560px;
         object-fit: contain;
         background: white;
-        border-radius: 4px;
         margin-bottom: $spacing-md;
         display: block;
     }
@@ -49,7 +48,6 @@
         min-width: 0;
         aspect-ratio: 1;
         object-fit: cover;
-        border-radius: 4px;
         cursor: pointer;
         border: 2px solid transparent;
 
@@ -107,7 +105,6 @@
     flex-direction: column;
     gap: $spacing-md;
     margin-bottom: $spacing-lg;
-    border-top: 1px solid $color-border;
     padding-top: $spacing-md;
 
     label {
@@ -123,7 +120,6 @@
         width: 100%;
         border: 1px solid $color-border;
         padding: 10px 36px 10px 12px;
-        border-radius: 4px;
         appearance: none;
         background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
         cursor: pointer;
@@ -152,7 +148,6 @@
         display: flex;
         align-items: center;
         border: 1.5px solid $color-primary;
-        border-radius: 4px;
         overflow: hidden;
         height: 44px;
 
@@ -176,8 +171,6 @@
             height: 100%;
             text-align: center;
             border: none;
-            border-left: 1.5px solid $color-primary;
-            border-right: 1.5px solid $color-primary;
             font-size: 1rem;
             font-weight: 600;
             outline: none;
@@ -446,6 +439,27 @@
             font-size: 0.8rem;
             letter-spacing: 1px;
         }
+    }
+}
+
+.form-status {
+    margin-top: $spacing-sm;
+    font-size: 0.9rem;
+    padding: $spacing-sm $spacing-md;
+    display: none;
+
+    &--success {
+        display: block;
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #a5d6a7;
+    }
+
+    &--error {
+        display: block;
+        background: #ffebee;
+        color: #c62828;
+        border: 1px solid #ef9a9a;
     }
 }
 

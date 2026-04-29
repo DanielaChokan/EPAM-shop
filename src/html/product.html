@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -38,7 +38,7 @@
                 <ul class="nav__list" id="navList">
                     <li><a href="../index.html">Home</a></li>
                     <li class="has-dropdown">
-                        <a href="catalog.html">Catalog ▾</a>
+                        <a href="catalog.html">Catalog</a>
                         <ul class="dropdown">
                             <li><a href="catalog.html?category=suitcases">Suitcases</a></li>
                             <li><a href="catalog.html?category=carry-ons">Carry-ons</a></li>
@@ -56,22 +56,15 @@
     <main>
         <div class="container product-layout">
             <div class="product-gallery">
-                <img id="productMainImg" src="../assets/images/image2.png" alt="Product">
-                <div class="product-thumbnails" id="productThumbs">
-                    <img src="../assets/images/image2.png" alt="Product" class="active">
-                    <img src="../assets/images/suitcase-detail1.png" alt="View 2">
-                    <img src="../assets/images/suitcase-detail2.png" alt="Open">
-                    <img src="../assets/images/suitcase-detail3.png" alt="View 4">
-                </div>
+                <img id="productMainImg" src="" alt="Product">
+                <div class="product-thumbnails" id="productThumbs"></div>
             </div>
             <div class="product-info">
-                <h1 id="productName">Global Explorer Max Comfort Suitcase Pro</h1>
-                <div class="product-rating" id="productRating">
-                    <span class="product-rating__stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-                    <span class="product-rating__count">(1 Clients Review)</span>
-                </div>
-                <p class="product-price" id="productPrice">$250</p>
-                <p id="productDesc">The new Global Explorer Max Comfort Suitcase Pro is a bold reimagining of
+                <h1 id="productName"></h1>
+                <div class="product-rating" id="productRating"></div>
+                <p class="product-price" id="productPrice"></p>
+                <p id="productDesc">The new <span id="descProductName">Global Explorer Max Comfort Suitcase
+                        Pro</span> is a bold reimagining of
                     travel essentials, designed to elevate every journey. Made with at least 30% recycled materials, its
                     lightweight yet impact-resistant shell combines eco-conscious innovation with rugged durability.</p>
                 <p>The ergonomic handle and GlideMotion spinner wheels ensure effortless mobility while making a
@@ -122,7 +115,8 @@
                 <div class="product-payment">
                     <span class="product-payment__label">Payment:</span>
                     <img class="product-payment__icon" src="../assets/icons/visa-pay.png" alt="Visa">
-                    <img class="product-payment__icon" src="../assets/icons/american-express.png" alt="American Express">
+                    <img class="product-payment__icon" src="../assets/icons/american-express.png"
+                        alt="American Express">
                     <img class="product-payment__icon" src="../assets/icons/master-card.png" alt="Mastercard">
                     <img class="product-payment__icon" src="../assets/icons/paypal.png" alt="PayPal">
                 </div>
@@ -135,14 +129,26 @@
                 <button class="tab" data-tab="shipping">Shipping Policy</button>
             </div>
             <div class="tab-content active" id="tab-details">
-                <p>Vestibulum commodo sapien non elit porttitor, vitae volutpat nibh mollis. Nulla porta risus id neque tempor, in efficitur justo imperdiet. Etiam a ex at ante tincidunt imperdiet. Nunc congue ex vel nisl viverra, sit amet aliquet lectus ullamcorper. Praesent luctus lacus non lorem elementum, eu tristique sapien suscipit. Sed bibendum, ipsum nec viverra malesuada, erat nisi sodales purus, eget hendrerit dui ligula eu enim. Ut non est nisi. Pellentesque tristique pretium dolor eu commodo. Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam.</p>
-                <p>Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam. Proin iaculis nibh vitae lectus mollis bibendum.</p>
-                <p>Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam.</p>
+                <p>Vestibulum commodo sapien non elit porttitor, vitae volutpat nibh mollis. Nulla porta risus id neque
+                    tempor, in efficitur justo imperdiet. Etiam a ex at ante tincidunt imperdiet. Nunc congue ex vel
+                    nisl viverra, sit amet aliquet lectus ullamcorper. Praesent luctus lacus non lorem elementum, eu
+                    tristique sapien suscipit. Sed bibendum, ipsum nec viverra malesuada, erat nisi sodales purus, eget
+                    hendrerit dui ligula eu enim. Ut non est nisi. Pellentesque tristique pretium dolor eu commodo.
+                    Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus.
+                    Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui
+                    auctor, ullamcorper turpis pharetra, facilisis quam.</p>
+                <p>Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus.
+                    Suspendisse potenti. Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui
+                    auctor, ullamcorper turpis pharetra, facilisis quam. Proin iaculis nibh vitae lectus mollis
+                    bibendum.</p>
+                <p>Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet
+                    sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam.</p>
             </div>
             <div class="tab-content" id="tab-reviews">
                 <div class="reviews-layout">
                     <div class="reviews-list">
-                        <h3 class="reviews-list__title">1 review for Global Explorer Max Comfort Suitcase Pro</h3>
+                        <h3 class="reviews-list__title" id="reviewTitle">1 review for Global Explorer Max Comfort
+                            Suitcase Pro</h3>
                         <div class="review-card">
                             <img class="review-card__avatar" src="../assets/images/reviews.png" alt="Ella Harper">
                             <div class="review-card__body">
@@ -151,13 +157,16 @@
                                     <span class="review-card__date">/ June 11, 2025</span>
                                     <span class="review-card__stars">★★★☆☆</span>
                                 </div>
-                                <p class="review-card__text">Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse potenti curabitur ac placerat est, sit amet sodales risus.</p>
+                                <p class="review-card__text">Proin iaculis nibh vitae lectus mollis bibendum. Quisque
+                                    varius eget urna sit amet luctus. Suspendisse potenti curabitur ac placerat est, sit
+                                    amet sodales risus.</p>
                             </div>
                         </div>
                     </div>
                     <div class="reviews-form-section">
                         <h3 class="reviews-form__heading">Add Review</h3>
-                        <p class="reviews-form__note">Your email address won't be shared with anybody. Required fields have the symbol *</p>
+                        <p class="reviews-form__note">Your email address won't be shared with anybody. Required fields
+                            have the symbol *</p>
                         <div class="reviews-form__rate-row">
                             <span class="reviews-form__rate-label">RATE PRODUCT</span>
                             <div class="star-picker" id="starPicker">
@@ -223,7 +232,7 @@
                 <div class="footer__left">
                     <div class="footer__columns">
                         <div class="footer__col">
-                            <h4>About Us</h4>
+                            <h4><a href="about.html">About Us</a></h4>
                             <ul>
                                 <li><a href="#">Organisation</a></li>
                                 <li><a href="#">Partners</a></li>
@@ -257,7 +266,7 @@
                     </div>
                 </div>
                 <div class="footer__col footer__col--contact">
-                    <h4>Contact Us</h4>
+                    <h4><a href="contact.html">Contact Us</a></h4>
                     <p>Bendum dolor eu varius. Morbi fermentum velitsodales egetonec. volutpat orci. Sed ipsum felis,
                         tristique egestas et, convallis ac velitn consequat nec luctus.</p>
                     <div class="footer__contact-details">
@@ -301,7 +310,19 @@
                     <label for="loginPassword">Password *</label>
                     <input type="password" id="loginPassword" required>
                     <button type="button" id="loginToggle" aria-label="Show password" aria-pressed="false">
-                        <svg class="eye-icon eye-icon--open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-icon eye-icon--closed" style="display:none" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        <svg class="eye-icon eye-icon--open" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg><svg class="eye-icon eye-icon--closed" style="display:none"
+                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path
+                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
                     </button>
                     <span class="form-error" id="loginPasswordError"></span>
                 </div>

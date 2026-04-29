@@ -32,7 +32,7 @@ function renderAlsoLikeCard(p: Product): string {
             <div class="product-card__body">
                 <p class="product-card__name">${p.name}</p>
                 <p class="product-card__price">$${p.price}</p>
-                <button class="btn btn--primary" onclick="event.preventDefault();event.stopPropagation()">Add To Cart</button>
+                <button class="btn btn--primary also-like__add-btn" data-id="${p.id}" onclick="event.preventDefault();event.stopPropagation()">Add To Cart</button>
             </div>
         </a>`;
 }
@@ -49,6 +49,16 @@ async function init(): Promise<void> {
             (document.getElementById('productName') as HTMLElement).textContent = product.name;
             (document.getElementById('productPrice') as HTMLElement).textContent = `$${product.price}`;
             (document.getElementById('productMainImg') as HTMLImageElement).src = product.imageUrl;
+
+            const descProductName = document.getElementById('descProductName');
+            if (descProductName) {
+                descProductName.textContent = product.name;
+            }
+
+            const reviewTitle = document.getElementById('reviewTitle');
+            if (reviewTitle) {
+                reviewTitle.textContent = `1 review for ${product.name}`;
+            }
 
             const ratingEl = document.getElementById('productRating');
             if (ratingEl) {
@@ -98,11 +108,31 @@ async function init(): Promise<void> {
     if (alsoLike) {
         const others = all.filter(p => p.id !== id).sort(() => Math.random() - 0.5).slice(0, 4);
         alsoLike.innerHTML = others.map(renderAlsoLikeCard).join('');
+        alsoLike.querySelectorAll<HTMLButtonElement>('.also-like__add-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const pid = btn.dataset['id'];
+                const p = all.find(x => x.id === pid);
+                if (p) {
+                    addToCart({
+                        id: p.id,
+                        name: p.name,
+                        price: p.price,
+                        imageUrl: p.imageUrl,
+                        color: p.color,
+                        size: p.size,
+                        quantity: 1
+                    });
+                    updateCartCounter(loadCart());
+                }
+            });
+        });
     }
 
+    let selectedStars = 0;
     const starPicker = document.getElementById('starPicker');
     if (starPicker) {
-        let selected = 0;
         const stars = starPicker.querySelectorAll<HTMLSpanElement>('span');
 
         stars.forEach(star => {
@@ -111,12 +141,13 @@ async function init(): Promise<void> {
                 stars.forEach(s => s.classList.toggle('active', Number(s.dataset['value']) <= val));
             });
             star.addEventListener('click', () => {
-                selected = Number(star.dataset['value']);
+                selectedStars = Number(star.dataset['value']);
+                stars.forEach(s => s.classList.toggle('active', Number(s.dataset['value']) <= selectedStars));
             });
         });
 
         starPicker.addEventListener('mouseleave', () => {
-            stars.forEach(s => s.classList.toggle('active', Number(s.dataset['value']) <= selected));
+            stars.forEach(s => s.classList.toggle('active', Number(s.dataset['value']) <= selectedStars));
         });
     }
 
@@ -157,6 +188,28 @@ async function init(): Promise<void> {
     }
 
     updateCartCounter(loadCart());
+
+    const reviewForm = document.getElementById('reviewForm') as HTMLFormElement | null;
+    const reviewStatus = document.getElementById('reviewStatus');
+    if (reviewForm && reviewStatus) {
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = (document.getElementById('reviewName') as HTMLInputElement).value.trim();
+            const textVal = (document.getElementById('reviewText') as HTMLTextAreaElement).value.trim();
+
+            if (!nameVal || !textVal) {
+                reviewStatus.textContent = 'Please fill in all required fields (Name and Review).';
+                reviewStatus.className = 'form-status form-status--error';
+                return;
+            }
+
+            reviewStatus.textContent = 'Thank you! Your review has been submitted successfully.';
+            reviewStatus.className = 'form-status form-status--success';
+            reviewForm.reset();
+            selectedStars = 0;
+            starPicker?.querySelectorAll('span').forEach(s => s.classList.remove('active'));
+        });
+    }
 
     document.querySelectorAll<HTMLButtonElement>('.tab').forEach(tab => {
         tab.addEventListener('click', () => {
