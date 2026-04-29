@@ -3,7 +3,7 @@
 
 .footer {
     &__benefits {
-        background: #3a3d3f;
+        background: $color-footer-dark;
         color: $color-white;
         padding: $spacing-lg 0;
     }
@@ -90,7 +90,7 @@
     }
 
     &__col a {
-        color: #666;
+        color: $color-muted;
         font-size: 0.9rem;
         text-decoration: none;
     }
@@ -105,7 +105,7 @@
         justify-content: space-between;
 
         > p {
-            color: #666;
+            color: $color-muted;
             font-size: 0.9rem;
             line-height: 1.6;
             margin-bottom: $spacing-md;
@@ -126,7 +126,7 @@
 
         span {
             font-size: 0.85rem;
-            color: #555;
+            color: $color-muted-dark;
             line-height: 1.5;
         }
     }
@@ -155,7 +155,7 @@
         }
 
         p {
-            color: #666;
+            color: $color-muted;
             font-size: 0.9rem;
             line-height: 1.6;
         }
@@ -165,8 +165,8 @@
         text-align: center;
         padding: $spacing-md;
         font-size: 0.85rem;
-        color: #aaa;
-        border-top: 1px solid #eee;
+        color: $color-muted-light;
+        border-top: 1px solid $color-border-lighter;
     }
 }
 

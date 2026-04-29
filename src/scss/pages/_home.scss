@@ -13,13 +13,13 @@
     }
 
     p {
-        color: #666;
+        color: $color-muted;
         font-size: 1rem;
     }
 }
 
 .hero {
-    background-color: #E7E8E9;
+    background-color: $color-hero-bg;
     padding: $spacing-xl 0 140px;
 
     @include respond-to('desktop') {
@@ -53,7 +53,7 @@
 
         p {
             margin-bottom: $spacing-lg;
-            color: #555;
+            color: $color-muted-dark;
             font-size: 1.1rem;
             max-width: 90%;
         }
@@ -101,7 +101,7 @@
         }
 
         p {
-            color: #666;
+            color: $color-muted;
             margin-bottom: $spacing-md;
         }
 
@@ -131,7 +131,7 @@
 
         span {
             font-size: 0.85rem;
-            color: #888;
+            color: $color-muted-medium;
         }
     }
 
@@ -144,7 +144,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
+            background: $overlay-dark;
         }
     }
 
@@ -156,7 +156,7 @@
         h2 {
             font-size: 2.5rem;
             margin-bottom: $spacing-sm;
-            color: white;
+            color: $color-white;
         }
 
         p {
@@ -250,7 +250,7 @@
         left: 0;
         right: 0;
         padding: $spacing-lg;
-        color: white;
+        color: $color-white;
         z-index: 1;
 
         h3 {
@@ -280,14 +280,13 @@
         align-items: center;
         padding: $spacing-xl 60px;
         min-height: 280px;
-        color: white;
+        color: $color-white;
 
         &::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.38);
-            z-index: -1;
+            background: $overlay-dark;
         }
 
         @include respond-to('tablet') {
@@ -298,6 +297,8 @@
     }
 
     &__left {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -318,6 +319,9 @@
     }
 
     &__right {
+        position: relative;
+        z-index: 1;
+
         h3 {
             font-size: 2.5rem;
             font-weight: 800;
@@ -360,7 +364,7 @@
     }
 
     p {
-        color: #666;
+        color: $color-muted;
         margin-bottom: $spacing-md;
         line-height: 1.6;
         font-size: 0.95rem;

@@ -2,7 +2,7 @@
 @use '../abstracts/mixins' as *;
 
 .page-hero.page-hero--contact {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    background-image: linear-gradient($overlay-hero, $overlay-hero),
         url('../../assets/images/banner-contact-us.png');
     background-size: cover;
     background-position: center;
@@ -53,7 +53,7 @@
 
         p {
             font-size: 0.875rem;
-            color: #555;
+            color: $color-muted-dark;
             line-height: 1.6;
         }
     }
@@ -98,7 +98,7 @@
 
         > p {
             margin-bottom: $spacing-lg;
-            color: #555;
+            color: $color-muted-dark;
             font-size: 0.9rem;
         }
     }

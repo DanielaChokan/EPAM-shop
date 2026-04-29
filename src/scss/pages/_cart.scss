@@ -1,10 +1,8 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-$cart-dark: #504E4A;
-
 .page-hero.page-hero--cart {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    background-image: linear-gradient($overlay-hero, $overlay-hero),
         url('../../assets/images/banner-cart.png');
     background-size: cover;
     background-position: center;
@@ -38,8 +36,8 @@ $cart-dark: #504E4A;
     min-width: 640px;
 
     thead th {
-        background: $cart-dark;
-        color: white;
+        background: $color-cart-dark;
+        color: $color-white;
         padding: $spacing-md;
         text-align: left;
         font-size: 0.85rem;
@@ -134,8 +132,8 @@ $cart-dark: #504E4A;
 }
 
 .cart-summary {
-    background: $cart-dark;
-    color: white;
+    background: $color-cart-dark;
+    color: $color-white;
     padding: $spacing-lg;
     align-self: start;
 
@@ -165,12 +163,12 @@ $cart-dark: #504E4A;
     font-size: 1.2rem;
     font-weight: 600;
     padding-block: $spacing-xl;
-    color: white;
+    color: $color-white;
 }
 
 .cart-empty {
     text-align: center;
     padding: $spacing-xl;
-    color: #666;
+    color: $color-muted;
     font-size: 1.1rem;
 }

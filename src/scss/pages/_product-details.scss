@@ -22,7 +22,7 @@
         min-height: 380px;
         max-height: 560px;
         object-fit: contain;
-        background: white;
+        background: $color-white;
         margin-bottom: $spacing-md;
         display: block;
     }
@@ -67,7 +67,7 @@
     }
 
     > p {
-        color: #333;
+        color: $color-text;
         line-height: 1.7;
         margin-bottom: $spacing-md;
         font-size: 0.95rem;
@@ -82,13 +82,13 @@
     margin-bottom: $spacing-sm;
 
     &__stars {
-        color: #f5a623;
+        color: $color-star;
         font-size: 1.1rem;
         letter-spacing: 2px;
     }
 
     &__count {
-        color: #888;
+        color: $color-muted-medium;
         font-size: 0.85rem;
     }
 }
@@ -121,10 +121,10 @@
         border: 1px solid $color-border;
         padding: 10px 36px 10px 12px;
         appearance: none;
-        background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+        background: $color-white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
         cursor: pointer;
         font-size: 0.9rem;
-        color: #555;
+        color: $color-muted-dark;
 
         &:focus {
             outline: none;
@@ -155,7 +155,7 @@
             width: 40px;
             height: 100%;
             border: none;
-            background: white;
+            background: $color-white;
             cursor: pointer;
             font-size: 1.2rem;
             color: $color-dark;
@@ -260,7 +260,7 @@
 .tab-content {
     display: none;
     line-height: 1.8;
-    color: #444;
+    color: $color-content;
 
     p {
         margin-bottom: $spacing-md;
@@ -318,17 +318,17 @@
 
     &__date {
         font-size: 0.8rem;
-        color: #888;
+        color: $color-muted-medium;
     }
 
     &__stars {
-        color: #f5a623;
+        color: $color-star;
         font-size: 0.9rem;
     }
 
     &__text {
         font-size: 0.9rem;
-        color: #444;
+        color: $color-content;
         line-height: 1.6;
     }
 }
@@ -343,7 +343,7 @@
 
     .reviews-form__note {
         font-size: 0.8rem;
-        color: #888;
+        color: $color-muted-medium;
         margin-bottom: $spacing-md;
     }
 
@@ -368,12 +368,12 @@
 
         span {
             font-size: 1.2rem;
-            color: #ccc;
+            color: $color-inactive;
             cursor: pointer;
             transition: color 0.15s;
 
             &.active {
-                color: #f5a623;
+                color: $color-star;
             }
         }
     }
@@ -392,7 +392,7 @@
             display: block;
 
             &::placeholder {
-                color: #aaa;
+                color: $color-muted-light;
             }
         }
 
@@ -414,7 +414,7 @@
                 font-family: $font-base;
 
                 &::placeholder {
-                    color: #aaa;
+                    color: $color-muted-light;
                 }
             }
         }
@@ -424,7 +424,7 @@
             align-items: flex-start;
             gap: 8px;
             font-size: 0.8rem;
-            color: #555;
+            color: $color-muted-dark;
             margin-bottom: $spacing-md;
             cursor: pointer;
 
@@ -450,16 +450,16 @@
 
     &--success {
         display: block;
-        background: #e8f5e9;
-        color: #2e7d32;
-        border: 1px solid #a5d6a7;
+        background: $color-success-bg;
+        color: $color-success;
+        border: 1px solid $color-success-border;
     }
 
     &--error {
         display: block;
-        background: #ffebee;
-        color: #c62828;
-        border: 1px solid #ef9a9a;
+        background: $color-error-bg;
+        color: $color-error;
+        border: 1px solid $color-error-border;
     }
 }
 

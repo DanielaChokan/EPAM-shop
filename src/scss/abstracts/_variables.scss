@@ -6,6 +6,38 @@ $color-white: #ffffff;
 $color-text: #333333;
 $color-border: #e0e0e0;
 
+// Extended muted grays
+$color-content: #444444;
+$color-muted: #666666;
+$color-muted-dark: #555555;
+$color-muted-medium: #888888;
+$color-muted-light: #aaaaaa;
+$color-inactive: #cccccc;
+
+// Extended border tones
+$color-border-light: #f0f0f0;
+$color-border-lighter: #eeeeee;
+
+// Section / component backgrounds
+$color-hero-bg: #e7e8e9;
+$color-footer-dark: #3a3d3f;
+$color-cart-dark: #504e4a;
+
+// Accent
+$color-star: #f5a623;
+
+// Status colors
+$color-success: #2e7d32;
+$color-success-bg: #e8f5e9;
+$color-success-border: #a5d6a7;
+$color-error: #c62828;
+$color-error-bg: #ffebee;
+$color-error-border: #ef9a9a;
+
+// Overlay tints
+$overlay-hero: rgba(0, 0, 0, 0.45);
+$overlay-dark: rgba(0, 0, 0, 0.5);
+
 // Typography
 $font-base: 'Montserrat', sans-serif;
 $font-size-base: 16px;
@@ -16,6 +48,7 @@ $bp-tablet: 1024px;
 $bp-desktop: 1440px;
 
 // Spacing
+$spacing-xs: 4px;
 $spacing-sm: 8px;
 $spacing-md: 16px;
 $spacing-lg: 32px;

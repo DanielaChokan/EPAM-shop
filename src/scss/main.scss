@@ -15,7 +15,7 @@
 @use 'pages/contact';
 
 .page-hero {
-    color: white;
+    color: $color-white;
     text-align: center;
     padding: $spacing-xl $spacing-md;
 
@@ -42,12 +42,12 @@
     &__overlay {
         position: absolute;
         inset: 0;
-        background: rgba(0, 0, 0, 0.5);
+        background: $overlay-dark;
     }
 
     &__content {
         position: relative;
-        background: white;
+        background: $color-white;
         padding: $spacing-xl;
         width: 100%;
         max-width: 500px;
@@ -99,7 +99,7 @@
         inset: 0;
         @include flex-center;
         background: rgba(0, 0, 0, 0.3);
-        color: white;
+        color: $color-white;
         text-align: center;
 
         h1 {
@@ -112,7 +112,7 @@
         top: 50%;
         transform: translateY(-50%);
         background: rgba(0, 0, 0, 0.4);
-        color: white;
+        color: $color-white;
         border: none;
         font-size: 2rem;
         padding: $spacing-sm $spacing-md;

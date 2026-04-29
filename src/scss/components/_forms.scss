@@ -3,7 +3,7 @@
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: $spacing-xs;
     margin-bottom: $spacing-md;
 
     label {
@@ -23,7 +23,7 @@
         }
 
         &.is-invalid {
-            border-color: red;
+            border-color: $color-error;
         }
     }
 }
@@ -33,7 +33,7 @@
 }
 
 .form-error {
-    color: red;
+    color: $color-error;
     font-size: 0.8rem;
     min-height: 1rem;
 }
@@ -44,11 +44,11 @@
 }
 
 .form-status--success {
-    color: green;
+    color: $color-success;
 }
 
 .form-status--error {
-    color: red;
+    color: $color-error;
 }
 
 .input-eye {
