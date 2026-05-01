@@ -73,6 +73,17 @@
     font-size: 0.9rem;
     margin-top: auto;
   }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    margin-top: auto;
+
+    .btn {
+      margin-top: 0;
+    }
+  }
 }
 
 .products__grid {

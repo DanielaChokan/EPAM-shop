@@ -34,6 +34,24 @@ function renderProductCard(p: Product): string {
         </a>`;
 }
 
+function renderNewArrivalCard(p: Product): string {
+    const imgSrc = resolveImageUrl(p.imageUrl);
+    return `
+        <div class="product-card">
+            <div class="product-card__img-wrapper">
+                ${p.salesStatus ? '<span class="product-card__badge">SALE</span>' : ''}
+                <img class="product-card__img" src="${imgSrc}" alt="${p.name}">
+            </div>
+            <div class="product-card__body">
+                <p class="product-card__name">${p.name}</p>
+                <p class="product-card__price">$${p.price}</p>
+                <div class="product-card__actions">
+                    <a class="btn btn--primary view-product-btn" href="html/product.html?id=${p.id}">View Product</a>
+                </div>
+            </div>
+        </div>`;
+}
+
 async function loadProducts(): Promise<void> {
     const res = await fetch('assets/data.json');
     const json = await res.json() as { data: Product[] };
@@ -48,7 +66,7 @@ async function loadProducts(): Promise<void> {
     const newGrid = document.getElementById('newProducts');
     if (newGrid) {
         const newArrivals = all.filter(p => p.blocks.includes('New Products Arrival'));
-        newGrid.innerHTML = newArrivals.map(renderProductCard).join('');
+        newGrid.innerHTML = newArrivals.map(renderNewArrivalCard).join('');
     }
 
     document.querySelectorAll<HTMLButtonElement>('.add-to-cart-btn').forEach(btn => {
@@ -82,7 +100,7 @@ function initCategoriesSlider(): void {
     const trackEl: HTMLElement = track;
     const wrapperEl: HTMLElement = wrapper;
 
-    let cards = Array.from(trackEl.querySelectorAll<HTMLElement>(".category-card"));
+    const cards = Array.from(trackEl.querySelectorAll<HTMLElement>(".category-card"));
     let isAnimating = false;
 
     function getVisibleCount(): number {

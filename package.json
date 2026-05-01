@@ -8,7 +8,7 @@
     "build": "echo \"Dummy build script required for Autocode Compile\"",
     "ts-compile": "npx tsc",
     "compile": "sass src/scss:src/dist/css",
-    "lint": "eslint src/ts/**/*.ts && stylelint src/scss/**/*.scss",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" && stylelint \"src/**/*.{scss,css}\"",
     "watch:ts": "npx tsc --watch",
     "watch:sass": "sass --watch src/scss:src/dist/css",
     "serve": "npx live-server src",
@@ -19,7 +19,7 @@
     "url": ""
   },
   "keywords": [],
-  "author": "",
+  "author": "Daniela Chokan",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {

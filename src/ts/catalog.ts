@@ -198,10 +198,6 @@ function update(fromSearch: boolean = false): void {
     updateFilterHighlights();
     renderGrid();
 
-    if (fromSearch && query && filteredProducts.length === 1) {
-        window.location.href = `product.html?id=${filteredProducts[0]!.id}`;
-        return;
-    }
     if (fromSearch && filteredProducts.length === 0) {
         showNotFoundModal();
     }

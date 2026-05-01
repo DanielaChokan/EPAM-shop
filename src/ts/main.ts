@@ -81,7 +81,8 @@ function initCartCounter(): void {
         if (!counter) return;
         counter.textContent = String(total);
         counter.style.display = total > 0 ? '' : 'none';
-    } catch {
+    } catch (error) {
+        console.error('Failed to read cart data from localStorage.', error);
     }
 }
 
